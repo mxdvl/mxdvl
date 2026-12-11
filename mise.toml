@@ -1,0 +1,54 @@
+[tools]
+deno = "2.9.6"
+
+[env]
+_.path = ["node_modules/.bin"]
+
+[tasks.dev]
+description = "Run the dev server with watch"
+depends = ["svelte:lsp"]
+env = { NODE_ENV = "development" }
+run = "deno run --watch -A deno/mononykus.ts --watch"
+
+[tasks.build]
+description = "Full production build"
+depends = ["build:mononykus", "build:icons", "build:media"]
+
+[tasks."build:mononykus"]
+depends = ["clean"]
+env = { NODE_ENV = "production" }
+run = "deno run -A deno/mononykus.ts"
+
+[tasks."build:icons"]
+depends = ["build:mononykus"]
+run = "deno run --allow-read --allow-write=build --allow-net --allow-ffi --allow-sys deno/scripts/process_icons.ts"
+
+[tasks."build:media"]
+depends = ["build:mononykus"]
+run = "deno run --allow-read=deno/media,build/media --allow-write=build/media deno/media.ts"
+
+[tasks.clean]
+run = "rm -rf build"
+
+[tasks."svelte:lsp"]
+run = "deno install --node-modules-dir --no-lock"
+
+[tasks.serve]
+depends = ["build"]
+run = "deno run --allow-read --allow-net deno/server.ts"
+
+[tasks.fmt]
+run = "deno fmt"
+
+[tasks.lint]
+run = "deno lint"
+
+[tasks.check]
+run = "deno check deno/**.ts"
+
+[tasks.test]
+run = "deno test deno/*.js lib/*.test.js"
+
+[tasks.ci]
+description = "Everything CI runs"
+depends = ["fmt", "lint", "check", "test"]

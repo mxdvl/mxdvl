@@ -1,23 +1,4 @@
 {
-	"tasks": {
-		"dev": {
-			"command": "NODE_ENV=development deno run --watch -A deno/mononykus.ts --watch",
-			"dependencies": ["svelte:lsp"]
-		},
-		"build": "deno task build:mononykus && deno task build:icons && deno task build:media",
-		"build:icons": "deno run --allow-read --allow-write=build --allow-net --allow-ffi --allow-sys deno/scripts/process_icons.ts",
-		"build:media": "deno run --allow-read=deno/media,build/media --allow-write=build/media deno/media.ts",
-		"build:mononykus": {
-			"command": "NODE_ENV=production deno run -A deno/mononykus.ts",
-			"dependencies": ["clean"]
-		},
-		"clean": "rm -rf build",
-		"svelte:lsp": "deno install --node-modules-dir --no-lock",
-		"serve": {
-			"command": "deno run --allow-read --allow-net deno/server.ts",
-			"dependencies": ["build"]
-		}
-	},
 	"compilerOptions": {
 		"lib": ["deno.ns", "dom", "dom.asynciterable"],
 		"checkJs": true,
