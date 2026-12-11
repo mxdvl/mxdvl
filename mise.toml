@@ -35,7 +35,7 @@ run = "deno install --node-modules-dir --no-lock"
 
 [tasks.serve]
 depends = ["build"]
-run = "deno run --allow-read --allow-net deno/server.ts"
+run = "deno run -A deno/server.ts"
 
 [tasks.fmt]
 run = "deno fmt"
