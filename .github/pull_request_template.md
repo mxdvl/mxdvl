@@ -9,5 +9,3 @@
 ## What does it change?
 
 <!-- high-level overview that isn’t covered by code -->
-
----
