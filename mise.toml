@@ -1,0 +1,61 @@
+[tools]
+deno = "2.9.6"
+
+[env]
+_.path = ["node_modules/.bin"]
+
+[tasks.dev]
+description = "Run the dev server with watch"
+depends = ["svelte:lsp"]
+env = { NODE_ENV = "development" }
+run = "deno run --watch -A deno/mononykus.ts --watch"
+
+[tasks.build]
+description = "Full production build"
+depends = ["build:mononykus", "build:icons", "build:media"]
+
+[tasks."build:mononykus"]
+description = "Render routes and bundle islands"
+env = { NODE_ENV = "production" }
+sources = ["deno/**/*", "lib/**/*", "cmps/**/*", "deno.json", "deno.lock"]
+outputs = ["build/hi.html", "build/components/*.js"]
+run = "deno run -A deno/mononykus.ts"
+
+[tasks."build:icons"]
+description = "Render PNG and ICO icons from cmps/*.svg"
+sources = ["cmps/*.svg", "deno/scripts/**/*", "deno.lock"]
+outputs = ["build/*.png", "build/favicon.ico"]
+run = "deno run --allow-read --allow-write=build --allow-net --allow-ffi --allow-sys deno/scripts/process_icons.ts"
+
+[tasks."build:media"]
+description = "Copy media into the build"
+sources = ["deno/media/**/*", "deno/media.ts"]
+outputs = ["build/media/**/*"]
+run = "deno run --allow-read=deno/media,build/media --allow-write=build/media deno/media.ts"
+
+[tasks.clean]
+description = "Remove build output, forcing a full rebuild"
+run = "rm -rf build"
+
+[tasks."svelte:lsp"]
+run = "deno install --node-modules-dir --no-lock"
+
+[tasks.serve]
+depends = ["build"]
+run = "deno run -A deno/server.ts"
+
+[tasks.fmt]
+run = "deno fmt"
+
+[tasks.lint]
+run = "deno lint"
+
+[tasks.check]
+run = "deno check deno/**.ts"
+
+[tasks.test]
+run = "deno test deno/*.js lib/*.test.js"
+
+[tasks.ci]
+description = "Everything CI runs"
+depends = ["fmt", "lint", "check", "test"]
