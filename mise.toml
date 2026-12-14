@@ -1,5 +1,5 @@
 [tools]
-deno = "2.9.6"
+deno = "2.9.9"
 
 [env]
 _.path = ["node_modules/.bin"]
