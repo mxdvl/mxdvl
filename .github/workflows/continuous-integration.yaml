@@ -18,6 +18,13 @@ jobs:
 
   deploy:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      # Forks don't get secrets, so they only get the dry run
+      CAN_UPLOAD: ${{ github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository }}
     steps:
       - uses: actions/checkout@v7
 
@@ -26,8 +33,27 @@ jobs:
       - name: Check deploy
         run: mise run deploy:dry-run
 
+      - name: Deploy preview
+        id: preview
+        if: github.event_name == 'pull_request' && env.CAN_UPLOAD == 'true'
+        run: |
+          mise run deploy:preview
+          echo "url=$(cat .cloudflare/preview-url.txt)" >> "$GITHUB_OUTPUT"
+
+      - name: Comment preview
+        if: steps.preview.outputs.url
+        uses: marocchino/sticky-pull-request-comment@v4
+        with:
+          header: preview
+          message: |
+            ### 🚀 Preview ready
+
+            | | |
+            | --- | --- |
+            | **URL** | ${{ steps.preview.outputs.url }} |
+            | **Branch** | `${{ github.head_ref }}` |
+            | **Commit** | `${{ github.event.pull_request.head.sha }}` |
+
       - name: Deploy
         if: github.event_name == 'push'
         run: mise run deploy
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
