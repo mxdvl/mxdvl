@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+#MISE description="Deploy a preview named after the branch and comment its URL on the branch's open pull request"
+#MISE depends=["build"]
+set -euo pipefail
+
+mkdir -p .cloudflare
+cf previews deploy ./build > .cloudflare/preview.json
+url=$(jq -er '.preview_urls[0]' .cloudflare/preview.json)
+
+# new assets can take a few seconds to reach every edge
+for _ in 1 2 3 4 5 6; do curl -fsSL -o /dev/null "$url" && break; sleep 5; done
+curl -fsSL -o /dev/null "$url"
+echo "Preview: $url"
+
+# Same on every machine: if the branch has an open pull request, keep one comment on it up to date
+branch=${GITHUB_HEAD_REF:-$(git branch --show-current)}
+pr=$(gh pr list --head "$branch" --state open --json number --jq '.[0].number // empty' 2>/dev/null || true)
+if [ -z "$pr" ]; then
+	echo "No open pull request for $branch, not commenting"
+	exit 0
+fi
+
+# in CI HEAD is a merge commit, so ask for the pull request's own head
+if [ -n "${GITHUB_ACTIONS:-}" ]; then
+	sha=$(gh pr view "$pr" --json headRefOid --jq .headRefOid)
+else
+	sha=$(git rev-parse HEAD)
+fi
+
+marker='<!-- mise-preview -->'
+body="$marker
+### 🚀 Preview ready
+
+| | |
+| --- | --- |
+| **URL** | $url |
+| **Branch** | \`$branch\` |
+| **Commit** | \`${sha:0:7}\` |"
+
+id=$(gh api --paginate "repos/{owner}/{repo}/issues/$pr/comments" \
+	--jq ".[] | select(.body | contains(\"$marker\")) | .id" | head -n1)
+if [ -n "$id" ]; then
+	gh api -X PATCH "repos/{owner}/{repo}/issues/comments/$id" -f body="$body" > /dev/null
+else
+	gh api -X POST "repos/{owner}/{repo}/issues/$pr/comments" -f body="$body" > /dev/null
+fi
+echo "Commented on #$pr"
