@@ -1,8 +1,16 @@
-/** Only runs on `/`, see `run_worker_first` in wrangler.jsonc: everything else is a static asset */
+type Env = { ASSETS: { fetch(url: URL): Promise<Response> } };
+
+/** Only runs when no static asset matches: `/` and unknown paths */
 export default {
-	fetch(request: Request) {
+	async fetch(request: Request, { ASSETS }: Env) {
 		const lang = preferredLanguage(request.headers.get("Accept-Language"));
-		return Response.redirect(new URL(lang === "fr" ? "/allô" : "/hi", request.url).href);
+
+		if (new URL(request.url).pathname === "/") {
+			return Response.redirect(new URL(lang === "fr" ? "/allô" : "/hi", request.url).href);
+		}
+
+		const { body, headers } = await ASSETS.fetch(new URL(lang === "fr" ? "/erreur" : "/error", request.url));
+		return new Response(body, { status: 404, headers });
 	},
 };
 

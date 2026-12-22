@@ -40,11 +40,11 @@ outputs = ["build/media/**/*"]
 run = "deno run --allow-read=deno/media,build/media --allow-write=build/media deno/media.ts"
 
 [tasks."build:static"]
-description = "Copy .well-known into the build, and use the error page as 404"
+description = "Copy .well-known into the build"
 depends = ["build:mononykus"]
 sources = ["deno/.well-known/**/*"]
-outputs = ["build/.well-known/**/*", "build/404.html"]
-run = "cp -R deno/.well-known build/ && cp build/error.html build/404.html"
+outputs = ["build/.well-known/**/*"]
+run = "cp -R deno/.well-known build/"
 
 [tasks.clean]
 description = "Remove build output, forcing a full rebuild"
