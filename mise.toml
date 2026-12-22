@@ -1,5 +1,7 @@
 [tools]
 deno = "2.9.9"
+node = "24"
+"npm:cf" = "1.2.0"
 
 [env]
 _.path = ["node_modules/.bin"]
@@ -12,7 +14,7 @@ run = "deno run --watch -A deno/mononykus.ts --watch"
 
 [tasks.build]
 description = "Full production build"
-depends = ["build:mononykus", "build:icons", "build:media"]
+depends = ["build:mononykus", "build:icons", "build:media", "build:static"]
 
 [tasks."build:mononykus"]
 # mononykus empties build/, so everything else must run after it
@@ -35,6 +37,13 @@ description = "Copy media into the build"
 sources = ["deno/media/**/*", "deno/media.ts"]
 outputs = ["build/media/**/*"]
 run = "deno run --allow-read=deno/media,build/media --allow-write=build/media deno/media.ts"
+
+[tasks."build:static"]
+description = "Copy root files and .well-known into the build, and use the error page as 404"
+depends = ["build:mononykus"]
+sources = ["deno/root/**/*", "deno/.well-known/**/*"]
+outputs = ["build/index.html", "build/.well-known/**/*", "build/404.html"]
+run = "cp -R deno/root/. build/ && cp -R deno/.well-known build/ && cp build/error.html build/404.html"
 
 [tasks.clean]
 description = "Remove build output, forcing a full rebuild"
@@ -62,3 +71,13 @@ run = "deno test deno/*.js lib/*.test.js"
 [tasks.ci]
 description = "Everything CI runs"
 depends = ["fmt", "lint", "check", "test"]
+
+[tasks."deploy:dry-run"]
+description = "Check the deploy without uploading (no login needed)"
+depends = ["build"]
+run = "cf deploy ./build --dry-run"
+
+[tasks.deploy]
+description = "Deploy the built site to Cloudflare Workers"
+depends = ["build"]
+run = "cf deploy ./build"

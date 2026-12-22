@@ -14,3 +14,4 @@ dotcom/functions
 
 # Private
 .env
+.cloudflare
