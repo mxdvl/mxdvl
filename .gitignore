@@ -14,4 +14,4 @@ dotcom/functions
 
 # Private
 .env
-.cloudflare
+.wrangler

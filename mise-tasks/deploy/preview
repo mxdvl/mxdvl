@@ -3,9 +3,9 @@
 #MISE depends=["build"]
 set -euo pipefail
 
-mkdir -p .cloudflare
-cf previews deploy ./build > .cloudflare/preview.json
-url=$(jq -er '.preview_urls[0]' .cloudflare/preview.json)
+mkdir -p .wrangler
+wrangler preview --json > .wrangler/preview.json
+url=$(jq -er '.preview.urls[0]' .wrangler/preview.json)
 
 # new assets can take a few seconds to reach every edge
 for _ in 1 2 3 4 5 6; do curl -fsSL -o /dev/null "$url" && break; sleep 5; done
