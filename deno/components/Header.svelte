@@ -17,8 +17,8 @@
 			width: 3,
 		},
 		{
-			en: "profile",
-			fr: "profil",
+			en: "notes",
+			fr: "notes",
 			width: 3,
 		},
 		{
