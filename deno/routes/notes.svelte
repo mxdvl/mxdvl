@@ -7,7 +7,9 @@
 	 *
 	 * @type {ReadonlyArray<{ slug: string, title: string, date: string, lang: import("../components/lang.js").Lang }>}
 	 */
-	const notes = [];
+	const notes = [
+		{ slug: "decent-squash", title: "Decent Squash", date: "2026-12-24", lang: "en" },
+	];
 </script>
 
 <Layout lang="en" url={new URL("https://www.mxdvl.com/notes")}>
