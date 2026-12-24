@@ -9,11 +9,14 @@
 
 	/** @type {import('./lang.js').Lang} */
 	export let lang = "en";
+
+	/** @type {string | undefined} defaults to the name of the section */
+	export let title = undefined;
 </script>
 
 <svelte:head>
 	<title
-		>MXDVL – {url.pathname
+		>MXDVL – {title ?? url.pathname
 			.split("/")
 			.filter(({ length }) => length > 0)
 			.slice(0, 1) // TODO: handle deeper navigations
@@ -250,7 +253,7 @@
 	<link rel="me" href="https://sifa.id/p/mxdvl.com">
 </svelte:head>
 
-<div id="grid">
+<div id="grid" {lang}>
 	<Header {url} {lang} />
 
 	<main>
