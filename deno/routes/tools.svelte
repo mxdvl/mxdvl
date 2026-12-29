@@ -5,6 +5,7 @@
 	const tools = /** @type {const} */ ([
 		"pace",
 		"factors",
+		"frequency",
 		"calendar",
 		"slideshow",
 		"svg",
