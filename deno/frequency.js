@@ -27,7 +27,7 @@ export function convert({ count, unit, to }) {
 }
 
 /**
- * Two significant digits at most. From 100 up, one is enough if it lands close: 1096 → 1000, but 365 → 370.
+ * One significant digit if it lands close, two otherwise: 21 → 20, but 24 → 24.
  *
  * @param {number} value
  */
@@ -35,7 +35,7 @@ export function approximate(value) {
 	const [one, two] = [round(value, { digits: 1 }), round(value, { digits: 2 })];
 	const close = Math.abs(one - value) / value < 0.09;
 
-	return value >= 100 && close ? one : two;
+	return close ? one : two;
 }
 
 /**
