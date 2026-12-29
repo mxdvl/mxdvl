@@ -4,12 +4,58 @@
 /** @typedef {{ style: "times" | "every", unit: Unit, value: number, exact: boolean }} Equivalent */
 
 export const units = /** @type {const} */ (["hour", "day", "week", "month", "year"]);
+export const counts = /** @type {const} */ ([1, 2, 3, 4, 5, 6]);
+
+/** @type {Readonly<Frequency>} */
+export const initial = { count: 3, unit: "day" };
+
+/** @type {Readonly<Record<Lang, PerUnit>>} */
+export const labels = {
+	en: { hour: "hour", day: "day", week: "week", month: "month", year: "year" },
+	fr: { hour: "heure", day: "jour", week: "semaine", month: "mois", year: "an" },
+};
+
+/** @type {Readonly<Record<Lang, Readonly<Record<keyof Frequency, string>>>>} */
+const keys = {
+	en: { count: "count", unit: "unit" },
+	fr: { count: "fois", unit: "par" },
+};
 
 const day = 24;
 const year = 365.25 * day;
 
 /** @type {Readonly<Record<Unit, number>>} */
 const hours = { hour: 1, day, week: 7 * day, month: year / 12, year };
+
+/**
+ * Read a frequency from a query string like `?count=5&unit=year` or `?fois=5&par=an`, ignoring anything the tool can’t show.
+ *
+ * @param {string} search
+ * @param {{ lang: Lang }} options
+ * @returns {Frequency}
+ */
+export function parse(search, { lang }) {
+	const params = new URLSearchParams(search);
+
+	return {
+		count: counts.find((count) => String(count) === params.get(keys[lang].count)) ?? initial.count,
+		unit: units.find((unit) => labels[lang][unit] === params.get(keys[lang].unit)) ?? initial.unit,
+	};
+}
+
+/**
+ * The query string for a frequency, empty for the initial one.
+ *
+ * @param {Frequency} frequency
+ * @param {{ lang: Lang }} options
+ */
+export function serialise({ count, unit }, { lang }) {
+	if (count === initial.count && unit === initial.unit) return "";
+	return `?${new URLSearchParams({
+		[keys[lang].count]: String(count),
+		[keys[lang].unit]: labels[lang][unit],
+	})}`;
+}
 
 /**
  * The same frequency, seen from another unit: “3 times a day” in hours is “once every 8 hours”.

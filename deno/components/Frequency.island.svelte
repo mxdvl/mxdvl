@@ -1,20 +1,25 @@
 <script lang="ts">
-	import { convert, describe, units, type Unit } from "../frequency.js";
+	import { onMount } from "svelte";
+	import { convert, counts, describe, initial, labels, parse, serialise, units } from "../frequency.js";
+	import type { Unit } from "../frequency.js";
 	import type { Lang } from "./lang.js";
 
 	let { lang = "en" }: { lang: Lang } = $props();
 
-	const counts = [1, 2, 3, 4, 5, 6] as const;
-
-	const labels = {
-		en: { hour: "hour", day: "day", week: "week", month: "month", year: "year" },
-		fr: { hour: "heure", day: "jour", week: "semaine", month: "mois", year: "an" },
-	} as const satisfies Record<Lang, Record<Unit, string>>;
-
-	let count = $state(3);
-	let unit = $state<Unit>("day");
+	let count = $state(initial.count);
+	let unit = $state<Unit>(initial.unit);
 
 	let equivalents = $derived(units.filter((to) => to !== unit).map((to) => convert({ count, unit, to })));
+
+	// Client-side only, so server and first client render match
+	onMount(() => {
+		({ count, unit } = parse(location.search, { lang }));
+	});
+
+	$effect(() => {
+		// An empty URL would keep the current query, so always include the path
+		history.replaceState(null, "", location.pathname + serialise({ count, unit }, { lang }));
+	});
 </script>
 
 <fieldset aria-label={lang === "fr" ? "Combien de fois" : "How many times"}>
