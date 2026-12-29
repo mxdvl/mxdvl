@@ -4,14 +4,14 @@
 /** @typedef {{ count: number, unit: Unit }} Frequency */
 /** @typedef {{ style: "times" | "every", unit: Unit, value: number, exact: boolean }} Equivalent */
 
-export const units = /** @type {const} */ (["hour", "day", "week", "month", "year"]);
+export const units = /** @type {const} */ (["H", "D", "W", "M", "Y"]);
 export const counts = /** @type {const} */ ([1, 2, 3, 4, 5, 6]);
 
-export const initial = /** @type {const} @satisfies {Frequency} */ ({ count: 3, unit: "day" });
+export const initial = /** @type {const} @satisfies {Frequency} */ ({ count: 3, unit: "D" });
 
 export const labels = /** @type {const} @satisfies {Record<Lang, PerUnit>} */ ({
-	en: { hour: "hour", day: "day", week: "week", month: "month", year: "year" },
-	fr: { hour: "heure", day: "jour", week: "semaine", month: "mois", year: "an" },
+	en: { H: "hour", D: "day", W: "week", M: "month", Y: "year" },
+	fr: { H: "heure", D: "jour", W: "semaine", M: "mois", Y: "an" },
 });
 
 const keys = /** @type {const} @satisfies {Record<Lang, Record<keyof Frequency, string>>} */ ({
@@ -23,11 +23,11 @@ const day = 24;
 const year = 365.25 * day;
 
 const hours = /** @type {const} @satisfies {Record<Unit, number>} */ ({
-	hour: 1,
-	day,
-	week: 7 * day,
-	month: year / 12,
-	year,
+	H: 1,
+	D: day,
+	W: 7 * day,
+	M: year / 12,
+	Y: year,
 });
 
 /**
@@ -119,39 +119,39 @@ const words = /** @type {const} @satisfies {Record<Lang, Words>} */ ({
 	en: {
 		once: "once",
 		times: (number) => (number === "2" ? "twice" : `${number} times`),
-		per: { hour: "an hour", day: "a day", week: "a week", month: "a month", year: "a year" },
+		per: { H: "an hour", D: "a day", W: "a week", M: "a month", Y: "a year" },
 		every: {
-			hour: "every hour",
-			day: "every day",
-			week: "every week",
-			month: "every month",
-			year: "every year",
+			H: "every hour",
+			D: "every day",
+			W: "every week",
+			M: "every month",
+			Y: "every year",
 		},
 		everyMany: (number) => ({
-			hour: `every ${number} hours`,
-			day: `every ${number} days`,
-			week: `every ${number} weeks`,
-			month: `every ${number} months`,
-			year: `every ${number} years`,
+			H: `every ${number} hours`,
+			D: `every ${number} days`,
+			W: `every ${number} weeks`,
+			M: `every ${number} months`,
+			Y: `every ${number} years`,
 		}),
 	},
 	fr: {
 		once: "une fois",
 		times: (number) => `${number} fois`,
-		per: { hour: "par heure", day: "par jour", week: "par semaine", month: "par mois", year: "par an" },
+		per: { H: "par heure", D: "par jour", W: "par semaine", M: "par mois", Y: "par an" },
 		every: {
-			hour: "toutes les heures",
-			day: "tous les jours",
-			week: "toutes les semaines",
-			month: "tous les mois",
-			year: "tous les ans",
+			H: "toutes les heures",
+			D: "tous les jours",
+			W: "toutes les semaines",
+			M: "tous les mois",
+			Y: "tous les ans",
 		},
 		everyMany: (number) => ({
-			hour: `toutes les ${number} heures`,
-			day: `tous les ${number} jours`,
-			week: `toutes les ${number} semaines`,
-			month: `tous les ${number} mois`,
-			year: `tous les ${number} ans`,
+			H: `toutes les ${number} heures`,
+			D: `tous les ${number} jours`,
+			W: `toutes les ${number} semaines`,
+			M: `tous les ${number} mois`,
+			Y: `tous les ${number} ans`,
 		}),
 	},
 });
