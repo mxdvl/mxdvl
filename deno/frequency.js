@@ -49,7 +49,7 @@ export function parse(search, { lang }) {
  * @param {Frequency} frequency
  * @param {{ lang: Lang }} options
  */
-export function serialise({ count, unit }, { lang }) {
+export function format({ count, unit }, { lang }) {
 	if (count === initial.count && unit === initial.unit) return "";
 	return `?${new URLSearchParams({
 		[keys[lang].count]: String(count),

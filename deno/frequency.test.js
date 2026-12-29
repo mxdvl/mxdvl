@@ -1,5 +1,5 @@
 import { assertEquals } from "@std/assert";
-import { approximate, convert, describe, initial, parse, serialise, units } from "./frequency.js";
+import { approximate, convert, describe, format, initial, parse, units } from "./frequency.js";
 
 /** @param {Parameters<typeof convert>[0] & { lang?: "en" | "fr" }} options */
 const phrase = ({ lang = "en", ...options }) => {
@@ -59,12 +59,12 @@ Deno.test("Frequency - approximate drops to one significant digit when close", (
 Deno.test("Frequency - query string", () => {
 	const frequency = /** @type {const} */ ({ count: 5, unit: "year" });
 
-	assertEquals(serialise(frequency, { lang: "en" }), "?times=5&per=year");
-	assertEquals(serialise(frequency, { lang: "fr" }), "?fois=5&par=an");
+	assertEquals(format(frequency, { lang: "en" }), "?times=5&per=year");
+	assertEquals(format(frequency, { lang: "fr" }), "?fois=5&par=an");
 	assertEquals(parse("?times=5&per=year", { lang: "en" }), frequency);
 	assertEquals(parse("?fois=5&par=an", { lang: "fr" }), frequency);
 
-	assertEquals(serialise(initial, { lang: "en" }), "");
+	assertEquals(format(initial, { lang: "en" }), "");
 	assertEquals(parse("", { lang: "en" }), initial);
 	assertEquals(parse("?times=7&per=fortnight", { lang: "en" }), initial);
 });

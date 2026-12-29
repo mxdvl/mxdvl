@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onMount } from "svelte";
-	import { convert, counts, describe, initial, labels, parse, serialise, units } from "../frequency.js";
+	import { convert, counts, describe, format, initial, labels, parse, units } from "../frequency.js";
 	import type { Unit } from "../frequency.js";
 	import type { Lang } from "./lang.js";
 
@@ -18,7 +18,7 @@
 
 	$effect(() => {
 		// An empty URL would keep the current query, so always include the path
-		history.replaceState(null, "", location.pathname + serialise({ count, unit }, { lang }));
+		history.replaceState(null, "", location.pathname + format({ count, unit }, { lang }));
 	});
 </script>
 
