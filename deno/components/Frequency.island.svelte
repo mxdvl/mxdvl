@@ -13,12 +13,12 @@
 
 	// Client-side only, so server and first client render match
 	onMount(() => {
-		({ count, unit } = parse(location.search, { lang }));
+		({ count, unit } = parse({ search: location.search, lang }));
 	});
 
 	$effect(() => {
 		// An empty URL would keep the current query, so always include the path
-		history.replaceState(null, "", location.pathname + format({ count, unit }, { lang }));
+		history.replaceState(null, "", location.pathname + format({ count, unit, lang }));
 	});
 </script>
 
@@ -42,10 +42,10 @@
 </fieldset>
 
 <div aria-live="polite">
-	<p><strong>{describe({ style: "times", unit, value: count }, { lang })}</strong></p>
+	<p><strong>{describe({ style: "times", unit, value: count, lang })}</strong></p>
 	<ul>
 		{#each equivalents as equivalent (equivalent.unit)}
-			<li><span>{equivalent.exact ? "=" : "≈"}</span> {describe(equivalent, { lang })}</li>
+			<li><span>{equivalent.exact ? "=" : "≈"}</span> {describe({ ...equivalent, lang })}</li>
 		{/each}
 	</ul>
 </div>

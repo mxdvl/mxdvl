@@ -4,7 +4,7 @@ import { approximate, convert, describe, format, initial, parse, units } from ".
 /** @param {Parameters<typeof convert>[0] & { lang?: "en" | "fr" }} options */
 const phrase = ({ lang = "en", ...options }) => {
 	const equivalent = convert(options);
-	return `${equivalent.exact ? "=" : "≈"} ${describe(equivalent, { lang })}`;
+	return `${equivalent.exact ? "=" : "≈"} ${describe({ ...equivalent, lang })}`;
 };
 
 Deno.test("Frequency - 3 times a day", () => {
@@ -59,12 +59,12 @@ Deno.test("Frequency - approximate drops to one significant digit when close", (
 Deno.test("Frequency - query string", () => {
 	const frequency = /** @type {const} */ ({ count: 5, unit: "Y" });
 
-	assertEquals(format(frequency, { lang: "en" }), "?times=5&per=year");
-	assertEquals(format(frequency, { lang: "fr" }), "?fois=5&par=an");
-	assertEquals(parse("?times=5&per=year", { lang: "en" }), frequency);
-	assertEquals(parse("?fois=5&par=an", { lang: "fr" }), frequency);
+	assertEquals(format({ ...frequency, lang: "en" }), "?times=5&per=year");
+	assertEquals(format({ ...frequency, lang: "fr" }), "?fois=5&par=an");
+	assertEquals(parse({ search: "?times=5&per=year", lang: "en" }), frequency);
+	assertEquals(parse({ search: "?fois=5&par=an", lang: "fr" }), frequency);
 
-	assertEquals(format(initial, { lang: "en" }), "");
-	assertEquals(parse("", { lang: "en" }), initial);
-	assertEquals(parse("?times=7&per=fortnight", { lang: "en" }), initial);
+	assertEquals(format({ ...initial, lang: "en" }), "");
+	assertEquals(parse({ search: "", lang: "en" }), initial);
+	assertEquals(parse({ search: "?times=7&per=fortnight", lang: "en" }), initial);
 });

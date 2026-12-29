@@ -33,11 +33,10 @@ const hours = /** @type {const} @satisfies {Record<Unit, number>} */ ({
 /**
  * Read a frequency from a query string like `?times=5&per=year` or `?fois=5&par=an`, ignoring anything the tool can’t show.
  *
- * @param {string} search
- * @param {{ lang: Lang }} options
+ * @param {{ search: string, lang: Lang }} options
  * @returns {Frequency}
  */
-export function parse(search, { lang }) {
+export function parse({ search, lang }) {
 	const params = new URLSearchParams(search);
 
 	return {
@@ -49,10 +48,9 @@ export function parse(search, { lang }) {
 /**
  * The query string for a frequency, empty for the initial one.
  *
- * @param {Frequency} frequency
- * @param {{ lang: Lang }} options
+ * @param {Frequency & { lang: Lang }} options
  */
-export function format({ count, unit }, { lang }) {
+export function format({ count, unit, lang }) {
 	if (count === initial.count && unit === initial.unit) return "";
 	return `?${new URLSearchParams({
 		[keys[lang].count]: String(count),
@@ -81,23 +79,19 @@ export function convert({ count, unit, to }) {
  * @param {number} value
  */
 export function approximate(value) {
-	const [one, two] = [round(value, { digits: 1 }), round(value, { digits: 2 })];
+	const [one, two] = [round({ value, digits: 1 }), round({ value, digits: 2 })];
 	const close = Math.abs(one - value) / value < 0.09;
 
 	return close ? one : two;
 }
 
-/**
- * @param {number} value
- * @param {{ digits: number }} options
- */
-const round = (value, { digits }) => Number(value.toPrecision(digits));
+/** @param {{ value: number, digits: number }} options */
+const round = ({ value, digits }) => Number(value.toPrecision(digits));
 
 /**
- * @param {Pick<Equivalent, "style" | "unit" | "value">} equivalent
- * @param {{ lang: Lang }} options
+ * @param {Omit<Equivalent, "exact"> & { lang: Lang }} options
  */
-export function describe({ style, unit, value }, { lang }) {
+export function describe({ style, unit, value, lang }) {
 	const number = new Intl.NumberFormat(lang).format(value);
 	const { once, times, per, every, everyMany } = words[lang];
 
