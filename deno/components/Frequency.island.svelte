@@ -37,7 +37,7 @@
 		{/if}
 	</legend>
 	{#each units as option}
-		<label><input type="radio" name="unit" value={option} bind:group={unit} />{labels[lang][option]}</label>
+		<label><input type="radio" name="unit" value={option} bind:group={unit} />{labels[option][lang]}</label>
 	{/each}
 </fieldset>
 

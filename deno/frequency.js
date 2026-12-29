@@ -1,6 +1,5 @@
 /** @typedef {import("./components/lang.js").Lang} Lang */
 /** @typedef {typeof units[number]} Unit */
-/** @typedef {Record<Unit, string>} PerUnit */
 /** @typedef {{ count: number, unit: Unit }} Frequency */
 /** @typedef {{ style: "times" | "every", unit: Unit, value: number, exact: boolean }} Equivalent */
 
@@ -9,9 +8,12 @@ export const counts = /** @type {const} */ ([1, 2, 3, 4, 5, 6]);
 
 export const initial = /** @type {const} @satisfies {Frequency} */ ({ count: 3, unit: "D" });
 
-export const labels = /** @type {const} @satisfies {Record<Lang, PerUnit>} */ ({
-	en: { H: "hour", D: "day", W: "week", M: "month", Y: "year" },
-	fr: { H: "heure", D: "jour", W: "semaine", M: "mois", Y: "an" },
+export const labels = /** @type {const} @satisfies {Record<Unit, Record<Lang, string>>} */ ({
+	H: { en: "hour", fr: "heure" },
+	D: { en: "day", fr: "jour" },
+	W: { en: "week", fr: "semaine" },
+	M: { en: "month", fr: "mois" },
+	Y: { en: "year", fr: "an" },
 });
 
 const keys = /** @type {const} @satisfies {Record<Lang, Record<keyof Frequency, string>>} */ ({
@@ -41,7 +43,7 @@ export function parse({ search, lang }) {
 
 	return {
 		count: counts.find((count) => String(count) === params.get(keys[lang].count)) ?? initial.count,
-		unit: units.find((unit) => labels[lang][unit] === params.get(keys[lang].unit)) ?? initial.unit,
+		unit: units.find((unit) => labels[unit][lang] === params.get(keys[lang].unit)) ?? initial.unit,
 	};
 }
 
@@ -54,7 +56,7 @@ export function format({ count, unit, lang }) {
 	if (count === initial.count && unit === initial.unit) return "";
 	return `?${new URLSearchParams({
 		[keys[lang].count]: String(count),
-		[keys[lang].unit]: labels[lang][unit],
+		[keys[lang].unit]: labels[unit][lang],
 	})}`;
 }
 
@@ -93,59 +95,43 @@ const round = ({ value, digits }) => Number(value.toPrecision(digits));
  */
 export function describe({ style, unit, value, lang }) {
 	const number = new Intl.NumberFormat(lang).format(value);
-	const { once, times, per, every, everyMany } = words[lang];
+	const { once, times } = words[lang];
+	const { per, every, everyMany } = phrases[unit][lang];
 
-	if (style === "times") return `${value === 1 ? once : times(number)} ${per[unit]}`;
-	return `${once} ${value === 1 ? every[unit] : everyMany(number)[unit]}`;
+	if (style === "times") return `${value === 1 ? once : times(number)} ${per}`;
+	return `${once} ${value === 1 ? every : everyMany(number)}`;
 }
 
-/**
- * @typedef {{
- * 	once: string,
- * 	times: (number: string) => string,
- * 	per: PerUnit,
- * 	every: PerUnit,
- * 	everyMany: (number: string) => PerUnit,
- * }} Words
- */
+const words = /** @type {const} @satisfies {Record<Lang, { once: string, times: (number: string) => string }>} */ ({
+	en: { once: "once", times: (number) => (number === "2" ? "twice" : `${number} times`) },
+	fr: { once: "une fois", times: (number) => `${number} fois` },
+});
 
-const words = /** @type {const} @satisfies {Record<Lang, Words>} */ ({
-	en: {
-		once: "once",
-		times: (number) => (number === "2" ? "twice" : `${number} times`),
-		per: { H: "an hour", D: "a day", W: "a week", M: "a month", Y: "a year" },
-		every: {
-			H: "every hour",
-			D: "every day",
-			W: "every week",
-			M: "every month",
-			Y: "every year",
-		},
-		everyMany: (number) => ({
-			H: `every ${number} hours`,
-			D: `every ${number} days`,
-			W: `every ${number} weeks`,
-			M: `every ${number} months`,
-			Y: `every ${number} years`,
-		}),
+/** @typedef {{ per: string, every: string, everyMany: (number: string) => string }} Phrases */
+
+const phrases = /** @type {const} @satisfies {Record<Unit, Record<Lang, Phrases>>} */ ({
+	H: {
+		en: { per: "an hour", every: "every hour", everyMany: (number) => `every ${number} hours` },
+		fr: { per: "par heure", every: "toutes les heures", everyMany: (number) => `toutes les ${number} heures` },
 	},
-	fr: {
-		once: "une fois",
-		times: (number) => `${number} fois`,
-		per: { H: "par heure", D: "par jour", W: "par semaine", M: "par mois", Y: "par an" },
-		every: {
-			H: "toutes les heures",
-			D: "tous les jours",
-			W: "toutes les semaines",
-			M: "tous les mois",
-			Y: "tous les ans",
+	D: {
+		en: { per: "a day", every: "every day", everyMany: (number) => `every ${number} days` },
+		fr: { per: "par jour", every: "tous les jours", everyMany: (number) => `tous les ${number} jours` },
+	},
+	W: {
+		en: { per: "a week", every: "every week", everyMany: (number) => `every ${number} weeks` },
+		fr: {
+			per: "par semaine",
+			every: "toutes les semaines",
+			everyMany: (number) => `toutes les ${number} semaines`,
 		},
-		everyMany: (number) => ({
-			H: `toutes les ${number} heures`,
-			D: `tous les ${number} jours`,
-			W: `toutes les ${number} semaines`,
-			M: `tous les ${number} mois`,
-			Y: `tous les ${number} ans`,
-		}),
+	},
+	M: {
+		en: { per: "a month", every: "every month", everyMany: (number) => `every ${number} months` },
+		fr: { per: "par mois", every: "tous les mois", everyMany: (number) => `tous les ${number} mois` },
+	},
+	Y: {
+		en: { per: "a year", every: "every year", everyMany: (number) => `every ${number} years` },
+		fr: { per: "par an", every: "tous les ans", everyMany: (number) => `tous les ${number} ans` },
 	},
 });
