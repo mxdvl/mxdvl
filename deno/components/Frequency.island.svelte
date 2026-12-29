@@ -6,7 +6,7 @@
 
 	let { lang = "en" }: { lang: Lang } = $props();
 
-	let count = $state(initial.count);
+	let count = $state<number>(initial.count);
 	let unit = $state<Unit>(initial.unit);
 
 	let equivalents = $derived(units.filter((to) => to !== unit).map((to) => convert({ count, unit, to })));

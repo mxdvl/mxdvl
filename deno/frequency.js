@@ -1,31 +1,34 @@
 /** @typedef {import("./components/lang.js").Lang} Lang */
 /** @typedef {typeof units[number]} Unit */
+/** @typedef {Record<Unit, string>} PerUnit */
 /** @typedef {{ count: number, unit: Unit }} Frequency */
 /** @typedef {{ style: "times" | "every", unit: Unit, value: number, exact: boolean }} Equivalent */
 
 export const units = /** @type {const} */ (["hour", "day", "week", "month", "year"]);
 export const counts = /** @type {const} */ ([1, 2, 3, 4, 5, 6]);
 
-/** @type {Readonly<Frequency>} */
-export const initial = { count: 3, unit: "day" };
+export const initial = /** @type {const} @satisfies {Frequency} */ ({ count: 3, unit: "day" });
 
-/** @type {Readonly<Record<Lang, PerUnit>>} */
-export const labels = {
+export const labels = /** @type {const} @satisfies {Record<Lang, PerUnit>} */ ({
 	en: { hour: "hour", day: "day", week: "week", month: "month", year: "year" },
 	fr: { hour: "heure", day: "jour", week: "semaine", month: "mois", year: "an" },
-};
+});
 
-/** @type {Readonly<Record<Lang, Readonly<Record<keyof Frequency, string>>>>} */
-const keys = {
+const keys = /** @type {const} @satisfies {Record<Lang, Record<keyof Frequency, string>>} */ ({
 	en: { count: "times", unit: "per" },
 	fr: { count: "fois", unit: "par" },
-};
+});
 
 const day = 24;
 const year = 365.25 * day;
 
-/** @type {Readonly<Record<Unit, number>>} */
-const hours = { hour: 1, day, week: 7 * day, month: year / 12, year };
+const hours = /** @type {const} @satisfies {Record<Unit, number>} */ ({
+	hour: 1,
+	day,
+	week: 7 * day,
+	month: year / 12,
+	year,
+});
 
 /**
  * Read a frequency from a query string like `?times=5&per=year` or `?fois=5&par=an`, ignoring anything the tool can’t show.
@@ -103,16 +106,16 @@ export function describe({ style, unit, value }, { lang }) {
 }
 
 /**
- * @typedef {Readonly<Record<Unit, string>>} PerUnit
- * @type {Readonly<Record<Lang, {
+ * @typedef {{
  * 	once: string,
  * 	times: (number: string) => string,
  * 	per: PerUnit,
  * 	every: PerUnit,
  * 	everyMany: (number: string) => PerUnit,
- * }>>}
+ * }} Words
  */
-const words = {
+
+const words = /** @type {const} @satisfies {Record<Lang, Words>} */ ({
 	en: {
 		once: "once",
 		times: (number) => (number === "2" ? "twice" : `${number} times`),
@@ -151,4 +154,4 @@ const words = {
 			year: `tous les ${number} ans`,
 		}),
 	},
-};
+});
