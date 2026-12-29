@@ -17,15 +17,20 @@
 	let equivalents = $derived(units.filter((to) => to !== unit).map((to) => convert({ count, unit, to })));
 </script>
 
-<fieldset>
-	<legend>{lang === "fr" ? "Combien de fois" : "How many times"}</legend>
+<fieldset aria-label={lang === "fr" ? "Combien de fois" : "How many times"}>
 	{#each counts as option}
 		<label><input type="radio" name="count" value={option} bind:group={count} />{option}</label>
 	{/each}
 </fieldset>
 
 <fieldset>
-	<legend>{lang === "fr" ? "par" : "per"}</legend>
+	<legend>
+		{#if lang === "fr"}
+			fois par
+		{:else}
+			{count === 1 ? "time" : "times"} every
+		{/if}
+	</legend>
 	{#each units as option}
 		<label><input type="radio" name="unit" value={option} bind:group={unit} />{labels[lang][option]}</label>
 	{/each}
@@ -44,7 +49,7 @@
 	fieldset {
 		display: flex;
 		flex-wrap: wrap;
-		margin: 0 0 var(--grid);
+		margin: 0;
 		padding: 0;
 		border: none;
 	}
@@ -94,6 +99,10 @@
 		margin: 0;
 		opacity: 0;
 		cursor: inherit;
+	}
+
+	div {
+		margin-top: var(--grid);
 	}
 
 	ul {
