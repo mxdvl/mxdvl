@@ -17,7 +17,7 @@ export const labels = {
 
 /** @type {Readonly<Record<Lang, Readonly<Record<keyof Frequency, string>>>>} */
 const keys = {
-	en: { count: "count", unit: "unit" },
+	en: { count: "times", unit: "per" },
 	fr: { count: "fois", unit: "par" },
 };
 
@@ -28,7 +28,7 @@ const year = 365.25 * day;
 const hours = { hour: 1, day, week: 7 * day, month: year / 12, year };
 
 /**
- * Read a frequency from a query string like `?count=5&unit=year` or `?fois=5&par=an`, ignoring anything the tool can’t show.
+ * Read a frequency from a query string like `?times=5&per=year` or `?fois=5&par=an`, ignoring anything the tool can’t show.
  *
  * @param {string} search
  * @param {{ lang: Lang }} options
