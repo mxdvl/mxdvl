@@ -24,8 +24,8 @@
 		I don’t quite know what the shape of the thing I’m trying to do is until I’ve started actually shaping it, so
 		keeping individual commits is both too granular and too confusing when reading back commits. For versioned code,
 		what matters most is understanding why it made its way there, and that’s rarely easy to tell from the code itself.
-		Comments might explain how a code is meant to work and guide future travellers, but the commit’s message is ideal
-		for capturing the context and environment surrounding its creation. Here’s a rough guide of how I structure my
+		Comments might explain how code is meant to work and guide future travellers, but the commit’s message is ideal
+		for capturing the context and environment surrounding its creation. Here’s a rough guide to how I structure my
 		templates:
 	</p>
 
@@ -44,7 +44,7 @@
 		<dt>How to interpret the diff?</dt>
 		<dd>
 			High-level diagrams, pointers to which file to start from, summary of very large changes, explanation of
-			tradeoffs or alternatives discarded.
+			trade-offs or alternatives discarded.
 		</dd>
 	</dl>
 

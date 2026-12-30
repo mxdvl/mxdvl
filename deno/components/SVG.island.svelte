@@ -139,8 +139,8 @@
 {#if !normalised}
 	<p>
 		If you normalise &amp; format the path,
-		you can higlight a line in the text
-		area and get the corresponding segment higlighted
+		you can highlight a line in the text
+		area and get the corresponding segment highlighted
 	</p>
 {/if}
 

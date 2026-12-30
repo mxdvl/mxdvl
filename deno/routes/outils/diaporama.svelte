@@ -9,5 +9,5 @@
 <Alternates en="tools/slideshow" fr="outils/diaporama" />
 
 <Layout {lang}>
-<Slideshow>Javascript requis…</Slideshow>
+<Slideshow>JavaScript requis…</Slideshow>
 </Layout>
