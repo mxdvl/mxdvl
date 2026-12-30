@@ -124,7 +124,7 @@
 
 	.page a {
 		/* strokes are 2px thick, like the logo, with their axis on the grid */
-		font-family: "MXDVL Menu", "IBM Plex Sans Variable", system-ui, sans-serif;
+		font-family: "MenuXDVL", "IBM Plex Sans Variable", system-ui, sans-serif;
 		font-size: 18px;
 		letter-spacing: 0.04em;
 		text-indent: 0.04em;
