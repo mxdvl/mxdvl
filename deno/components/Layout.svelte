@@ -15,6 +15,7 @@
 </script>
 
 <svelte:head>
+	<link rel="preload" href="/assets/MenuXDVL.woff2" as="font" type="font/woff2" crossorigin="anonymous">
 	<title
 		>MXDVL – {title ?? url.pathname
 			.split("/")
@@ -92,6 +93,19 @@
 				local("IBMPlexMono"),
 				url("/assets/IBMPlexMono-Text-Latin1.woff2") format("woff2");
 			font-display: optional;
+		}
+
+		/*
+			Our own capitals, grown from the digits of the parkrun tokens:
+			https://github.com/mxdvl/mxdvl/pull/1050
+			The em is their height, so 18px type fills one grid step.
+		*/
+		@font-face {
+			font-family: "MenuXDVL";
+			font-style: normal;
+			font-weight: 100 900;
+			src: url("/assets/MenuXDVL.woff2") format("woff2");
+			font-display: block;
 		}
 
 		body {

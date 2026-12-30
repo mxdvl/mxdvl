@@ -19,12 +19,12 @@
 		{
 			en: "notes",
 			fr: "notes",
-			width: 3,
+			width: 2.5,
 		},
 		{
 			en: "tools",
 			fr: "outils",
-			width: 2,
+			width: 2.5,
 		},
 	]);
 
@@ -47,7 +47,13 @@
 
 			{#each pages as page}
 				<li class="page" class:active={[page.fr, page.en].includes(path)} style="--width: {page.width}">
-					<a href={`/${page[lang]}`}>{capitalise(page[lang])}</a>
+					<a href={`/${page[lang]}`} aria-label={capitalise(page[lang])}>
+						{#if page[lang] === "travaux"}
+							Tr<span class="vowels">a</span>v<span class="vowels">au</span>x
+						{:else}
+							{capitalise(page[lang])}
+						{/if}
+					</a>
 				</li>
 			{/each}
 		</ul>
@@ -117,7 +123,25 @@
 	}
 
 	.page a {
-		transform: translateY(1px);
+		/* strokes are 2px thick, like the logo, with their axis on the grid */
+		font-family: "MenuXDVL", "IBM Plex Sans Variable", system-ui, sans-serif;
+		font-size: 18px;
+		letter-spacing: 0.04em;
+		text-indent: 0.04em;
+	}
+
+	/* where there is no room, a short stroke replaces the vowels: TR-V-X, as wide as WORKS */
+	@media (max-width: 480px) {
+		.vowels {
+			display: inline-block;
+			overflow: hidden;
+			width: 3px;
+			height: 2px;
+			margin: 0 3px;
+			vertical-align: 8px;
+			font-size: 0;
+			background: currentColor;
+		}
 	}
 
 	.page a:hover {
@@ -135,6 +159,5 @@
 		border: 2px solid;
 		border-color: var(--frame, transparent);
 		pointer-events: none;
-		transform: translateY(-1px);
 	}
 </style>
