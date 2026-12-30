@@ -1,5 +1,5 @@
 <script context="module">
-	const date = "2016-04";
+	const date = "2012-07";
 
 	const photographs = /** @type {const} */ ([
 		"émergences/crête.jpg",
