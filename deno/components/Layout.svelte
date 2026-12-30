@@ -95,7 +95,11 @@
 			font-display: optional;
 		}
 
-		/* Capitals only. The em is their height, so 18px type fills one grid step. */
+		/*
+			Our own capitals, grown from the digits of the parkrun tokens:
+			https://github.com/mxdvl/mxdvl/pull/1050
+			The em is their height, so 18px type fills one grid step.
+		*/
 		@font-face {
 			font-family: "MXDVL Menu";
 			font-style: normal;
