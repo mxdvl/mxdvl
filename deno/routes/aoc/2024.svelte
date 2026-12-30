@@ -31,6 +31,6 @@
 	{/each}
 	<ul>
 	<p>
-		You can also<a href="/aoc/2023">have a peek at 2023</a>.
+		You can also <a href="/aoc/2023">have a peek at 2023</a>.
 	</p>
 </Layout>

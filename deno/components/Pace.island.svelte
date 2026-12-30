@@ -41,7 +41,7 @@
 
 		<input type="range" bind:value={perKilometre} {min} {max} {step} />
 
-		<p>équivaut <strong>{format(perMile)} min / mile</strong></p>
+		<p>équivaut à <strong>{format(perMile)} min / mile</strong></p>
 	{:else}
 		<p>…</p>
 	{/if}

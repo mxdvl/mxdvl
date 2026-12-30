@@ -11,7 +11,7 @@
 <h1>Hi there, it’s <strong>Max</strong>!</h1>
 
 <p>
-	A <a href="/allô">bilingual</a> developer &amp, designer in
+	A <a href="/allô">bilingual</a> developer &amp; designer in
 	<span data-weather-id={id}>“cloudy”</span>
 	London.
 </p>
@@ -25,7 +25,7 @@
 	<a href="/profile">on my profile</a>.
 </p>
 
-<p>I’m proud of these recents achievements and projects:</p>
+<p>I’m proud of these recent achievements and projects:</p>
 
 <ul>
 	<li>
@@ -43,7 +43,7 @@
 	</li>
 	<li>Deploying a real-time data collection pipeline focussed on privacy in April 2024</li>
 	<li>
-		Visualisating the <a href="https://observablehq.com/@mxdvl/equinoxe">journey of Equinoxe</a>
+		Visualising the <a href="https://observablehq.com/@mxdvl/equinoxe">journey of Equinoxe</a>
 		towards the
 		<a href="https://transatqsm.com">Transat Québec–St-Malo</a>
 	</li>
@@ -67,7 +67,7 @@
 			>adapted website experience for users experiencing poor page performance</a
 		>
 	</li>
-	<li>Mentored four fellow engineers in 2023, which help me grow along with them</li>
+	<li>Mentored four fellow engineers in 2023, which helped me grow along with them</li>
 	<li>
 		Kept tinkering with ideas on <a href="https://codepen.io/mxdvl">CodePen</a>
 		and
