@@ -1,20 +1,25 @@
 <script lang="ts">
-	import { convert, describe, units, type Unit } from "../frequency.js";
+	import { onMount } from "svelte";
+	import { convert, counts, describe, format, initial, labels, parse, units } from "../frequency.js";
+	import type { Unit } from "../frequency.js";
 	import type { Lang } from "./lang.js";
 
 	let { lang = "en" }: { lang: Lang } = $props();
 
-	const counts = [1, 2, 3, 4, 5, 6] as const;
-
-	const labels = {
-		en: { hour: "hour", day: "day", week: "week", month: "month", year: "year" },
-		fr: { hour: "heure", day: "jour", week: "semaine", month: "mois", year: "an" },
-	} as const satisfies Record<Lang, Record<Unit, string>>;
-
-	let count = $state(3);
-	let unit = $state<Unit>("day");
+	let count = $state<number>(initial.count);
+	let unit = $state<Unit>(initial.unit);
 
 	let equivalents = $derived(units.filter((to) => to !== unit).map((to) => convert({ count, unit, to })));
+
+	// Client-side only, so server and first client render match
+	onMount(() => {
+		({ count, unit } = parse({ search: location.search, lang }));
+	});
+
+	$effect(() => {
+		// An empty URL would keep the current query, so always include the path
+		history.replaceState(null, "", location.pathname + format({ count, unit, lang }));
+	});
 </script>
 
 <fieldset aria-label={lang === "fr" ? "Combien de fois" : "How many times"}>
@@ -32,15 +37,15 @@
 		{/if}
 	</legend>
 	{#each units as option}
-		<label><input type="radio" name="unit" value={option} bind:group={unit} />{labels[lang][option]}</label>
+		<label><input type="radio" name="unit" value={option} bind:group={unit} />{labels[option][lang]}</label>
 	{/each}
 </fieldset>
 
 <div aria-live="polite">
-	<p><strong>{describe({ style: "times", unit, value: count }, { lang })}</strong></p>
+	<p><strong>{describe({ style: "times", unit, value: count, lang })}</strong></p>
 	<ul>
 		{#each equivalents as equivalent (equivalent.unit)}
-			<li><span>{equivalent.exact ? "=" : "≈"}</span> {describe(equivalent, { lang })}</li>
+			<li><span>{equivalent.exact ? "=" : "≈"}</span> {describe({ ...equivalent, lang })}</li>
 		{/each}
 	</ul>
 </div>

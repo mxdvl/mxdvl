@@ -3,13 +3,62 @@
 /** @typedef {{ count: number, unit: Unit }} Frequency */
 /** @typedef {{ style: "times" | "every", unit: Unit, value: number, exact: boolean }} Equivalent */
 
-export const units = /** @type {const} */ (["hour", "day", "week", "month", "year"]);
+export const units = /** @type {const} */ (["H", "D", "W", "M", "Y"]);
+export const counts = /** @type {const} */ ([1, 2, 3, 4, 5, 6]);
+
+export const initial = /** @type {const} @satisfies {Frequency} */ ({ count: 3, unit: "D" });
+
+export const labels = /** @type {const} @satisfies {Record<Unit, Record<Lang, string>>} */ ({
+	H: { en: "hour", fr: "heure" },
+	D: { en: "day", fr: "jour" },
+	W: { en: "week", fr: "semaine" },
+	M: { en: "month", fr: "mois" },
+	Y: { en: "year", fr: "an" },
+});
+
+const keys = /** @type {const} @satisfies {Record<keyof Frequency, Record<Lang, string>>} */ ({
+	count: { en: "times", fr: "fois" },
+	unit: { en: "per", fr: "par" },
+});
 
 const day = 24;
 const year = 365.25 * day;
 
-/** @type {Readonly<Record<Unit, number>>} */
-const hours = { hour: 1, day, week: 7 * day, month: year / 12, year };
+const hours = /** @type {const} @satisfies {Record<Unit, number>} */ ({
+	H: 1,
+	D: day,
+	W: 7 * day,
+	M: year / 12,
+	Y: year,
+});
+
+/**
+ * Read a frequency from a query string like `?times=5&per=year` or `?fois=5&par=an`, ignoring anything the tool can’t show.
+ *
+ * @param {{ search: string, lang: Lang }} options
+ * @returns {Frequency}
+ */
+export function parse({ search, lang }) {
+	const params = new URLSearchParams(search);
+
+	return {
+		count: counts.find((count) => String(count) === params.get(keys.count[lang])) ?? initial.count,
+		unit: units.find((unit) => labels[unit][lang] === params.get(keys.unit[lang])) ?? initial.unit,
+	};
+}
+
+/**
+ * The query string for a frequency, empty for the initial one.
+ *
+ * @param {Frequency & { lang: Lang }} options
+ */
+export function format({ count, unit, lang }) {
+	if (count === initial.count && unit === initial.unit) return "";
+	return `?${new URLSearchParams({
+		[keys.count[lang]]: String(count),
+		[keys.unit[lang]]: labels[unit][lang],
+	})}`;
+}
 
 /**
  * The same frequency, seen from another unit: “3 times a day” in hours is “once every 8 hours”.
@@ -32,77 +81,57 @@ export function convert({ count, unit, to }) {
  * @param {number} value
  */
 export function approximate(value) {
-	const [one, two] = [round(value, { digits: 1 }), round(value, { digits: 2 })];
+	const [one, two] = [round({ value, digits: 1 }), round({ value, digits: 2 })];
 	const close = Math.abs(one - value) / value < 0.09;
 
 	return close ? one : two;
 }
 
-/**
- * @param {number} value
- * @param {{ digits: number }} options
- */
-const round = (value, { digits }) => Number(value.toPrecision(digits));
+/** @param {{ value: number, digits: number }} options */
+const round = ({ value, digits }) => Number(value.toPrecision(digits));
 
 /**
- * @param {Pick<Equivalent, "style" | "unit" | "value">} equivalent
- * @param {{ lang: Lang }} options
+ * @param {Omit<Equivalent, "exact"> & { lang: Lang }} options
  */
-export function describe({ style, unit, value }, { lang }) {
+export function describe({ style, unit, value, lang }) {
 	const number = new Intl.NumberFormat(lang).format(value);
-	const { once, times, per, every, everyMany } = words[lang];
+	const { once, times } = words[lang];
+	const { per, every, everyMany } = phrases[unit][lang];
 
-	if (style === "times") return `${value === 1 ? once : times(number)} ${per[unit]}`;
-	return `${once} ${value === 1 ? every[unit] : everyMany(number)[unit]}`;
+	if (style === "times") return `${value === 1 ? once : times(number)} ${per}`;
+	return `${once} ${value === 1 ? every : everyMany(number)}`;
 }
 
-/**
- * @typedef {Readonly<Record<Unit, string>>} PerUnit
- * @type {Readonly<Record<Lang, {
- * 	once: string,
- * 	times: (number: string) => string,
- * 	per: PerUnit,
- * 	every: PerUnit,
- * 	everyMany: (number: string) => PerUnit,
- * }>>}
- */
-const words = {
-	en: {
-		once: "once",
-		times: (number) => (number === "2" ? "twice" : `${number} times`),
-		per: { hour: "an hour", day: "a day", week: "a week", month: "a month", year: "a year" },
-		every: {
-			hour: "every hour",
-			day: "every day",
-			week: "every week",
-			month: "every month",
-			year: "every year",
-		},
-		everyMany: (number) => ({
-			hour: `every ${number} hours`,
-			day: `every ${number} days`,
-			week: `every ${number} weeks`,
-			month: `every ${number} months`,
-			year: `every ${number} years`,
-		}),
+const words = /** @type {const} @satisfies {Record<Lang, { once: string, times: (number: string) => string }>} */ ({
+	en: { once: "once", times: (number) => (number === "2" ? "twice" : `${number} times`) },
+	fr: { once: "une fois", times: (number) => `${number} fois` },
+});
+
+/** @typedef {{ per: string, every: string, everyMany: (number: string) => string }} Phrases */
+
+const phrases = /** @type {const} @satisfies {Record<Unit, Record<Lang, Phrases>>} */ ({
+	H: {
+		en: { per: "an hour", every: "every hour", everyMany: (number) => `every ${number} hours` },
+		fr: { per: "par heure", every: "toutes les heures", everyMany: (number) => `toutes les ${number} heures` },
 	},
-	fr: {
-		once: "une fois",
-		times: (number) => `${number} fois`,
-		per: { hour: "par heure", day: "par jour", week: "par semaine", month: "par mois", year: "par an" },
-		every: {
-			hour: "toutes les heures",
-			day: "tous les jours",
-			week: "toutes les semaines",
-			month: "tous les mois",
-			year: "tous les ans",
-		},
-		everyMany: (number) => ({
-			hour: `toutes les ${number} heures`,
-			day: `tous les ${number} jours`,
-			week: `toutes les ${number} semaines`,
-			month: `tous les ${number} mois`,
-			year: `tous les ${number} ans`,
-		}),
+	D: {
+		en: { per: "a day", every: "every day", everyMany: (number) => `every ${number} days` },
+		fr: { per: "par jour", every: "tous les jours", everyMany: (number) => `tous les ${number} jours` },
 	},
-};
+	W: {
+		en: { per: "a week", every: "every week", everyMany: (number) => `every ${number} weeks` },
+		fr: {
+			per: "par semaine",
+			every: "toutes les semaines",
+			everyMany: (number) => `toutes les ${number} semaines`,
+		},
+	},
+	M: {
+		en: { per: "a month", every: "every month", everyMany: (number) => `every ${number} months` },
+		fr: { per: "par mois", every: "tous les mois", everyMany: (number) => `tous les ${number} mois` },
+	},
+	Y: {
+		en: { per: "a year", every: "every year", everyMany: (number) => `every ${number} years` },
+		fr: { per: "par an", every: "tous les ans", everyMany: (number) => `tous les ${number} ans` },
+	},
+});
