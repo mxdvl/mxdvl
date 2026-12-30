@@ -33,7 +33,7 @@
 		{#if lang === "fr"}
 			fois par
 		{:else}
-			{count === 1 ? "time" : "times"} every
+			{count === 1 ? "time" : "times"} per
 		{/if}
 	</legend>
 	{#each units as option}
