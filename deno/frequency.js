@@ -16,9 +16,9 @@ export const labels = /** @type {const} @satisfies {Record<Unit, Record<Lang, st
 	Y: { en: "year", fr: "an" },
 });
 
-const keys = /** @type {const} @satisfies {Record<Lang, Record<keyof Frequency, string>>} */ ({
-	en: { count: "times", unit: "per" },
-	fr: { count: "fois", unit: "par" },
+const keys = /** @type {const} @satisfies {Record<keyof Frequency, Record<Lang, string>>} */ ({
+	count: { en: "times", fr: "fois" },
+	unit: { en: "per", fr: "par" },
 });
 
 const day = 24;
@@ -42,8 +42,8 @@ export function parse({ search, lang }) {
 	const params = new URLSearchParams(search);
 
 	return {
-		count: counts.find((count) => String(count) === params.get(keys[lang].count)) ?? initial.count,
-		unit: units.find((unit) => labels[unit][lang] === params.get(keys[lang].unit)) ?? initial.unit,
+		count: counts.find((count) => String(count) === params.get(keys.count[lang])) ?? initial.count,
+		unit: units.find((unit) => labels[unit][lang] === params.get(keys.unit[lang])) ?? initial.unit,
 	};
 }
 
@@ -55,8 +55,8 @@ export function parse({ search, lang }) {
 export function format({ count, unit, lang }) {
 	if (count === initial.count && unit === initial.unit) return "";
 	return `?${new URLSearchParams({
-		[keys[lang].count]: String(count),
-		[keys[lang].unit]: labels[unit][lang],
+		[keys.count[lang]]: String(count),
+		[keys.unit[lang]]: labels[unit][lang],
 	})}`;
 }
 
