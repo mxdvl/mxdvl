@@ -15,6 +15,7 @@
 </script>
 
 <svelte:head>
+	<link rel="preload" href="/assets/MXDVL-Menu.woff2" as="font" type="font/woff2" crossorigin="anonymous">
 	<title
 		>MXDVL – {title ?? url.pathname
 			.split("/")
@@ -92,6 +93,15 @@
 				local("IBMPlexMono"),
 				url("/assets/IBMPlexMono-Text-Latin1.woff2") format("woff2");
 			font-display: optional;
+		}
+
+		/* Capitals only. The em is their height, so 18px type fills one grid step. */
+		@font-face {
+			font-family: "MXDVL Menu";
+			font-style: normal;
+			font-weight: 100 900;
+			src: url("/assets/MXDVL-Menu.woff2") format("woff2");
+			font-display: block;
 		}
 
 		body {
