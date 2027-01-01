@@ -4,7 +4,7 @@
 	import type { Lang } from "./lang.js";
 	import { colour, HEIGHT, path, WIDTH, years } from "./poster/poster.ts";
 	import { colours, defaults, fromQuery, parseColour, type Settings, toQuery, weights } from "./poster/settings.ts";
-	import { taglines } from "./poster/taglines.ts";
+	import { wishes } from "./poster/wishes.ts";
 
 	let { lang = "en" }: { lang: Lang } = $props();
 
@@ -13,14 +13,15 @@
 			poster: "2027, and the prime years before it",
 			colours: "Colours",
 			paper: "Background",
-			ink: "Tagline",
 			code: "hex code",
 			thickness: "Thickness",
 			pace: "In between, lines get thicker",
 			years: "with each year",
 			rows: "with each row",
-			tagline: "Tagline",
-			none: "None",
+			wishes: "Wishes",
+			other: "fr",
+			path: "/outils/affiche",
+			link: "En français",
 			presets: "Presets",
 			save: "Save as PNG",
 			copy: "Copy the link",
@@ -31,14 +32,15 @@
 			poster: "2027, et les années premières qui la précèdent",
 			colours: "Couleurs",
 			paper: "Fond",
-			ink: "Accroche",
 			code: "code hexadécimal",
 			thickness: "Épaisseur",
 			pace: "Entre les deux, le trait grossit",
 			years: "à chaque année",
 			rows: "à chaque ligne",
-			tagline: "Accroche",
-			none: "Aucune",
+			wishes: "Vœux",
+			other: "en",
+			path: "/tools/poster",
+			link: "In English",
 			presets: "Préréglages",
 			save: "Enregistrer en PNG",
 			copy: "Copier le lien",
@@ -47,7 +49,7 @@
 		},
 	}[lang];
 
-	const labels = { paper: words.paper, first: "1993", last: "2017", now: "2027", ink: words.ink };
+	const labels = { paper: words.paper, first: "1993", last: "2017", now: "2027", ink: words.wishes };
 
 	const presets = [
 		{ paper: "#8fc4ae", first: "#1c4c2b", last: "#172e2b", now: "#ef5c00", ink: "#fff6e6" },
@@ -57,15 +59,15 @@
 		{ paper: "#1a2150", first: "#a9b8f5", last: "#a9b8f5", now: "#ff7a52", ink: "#ffffff" },
 	];
 
-	let settings: Settings = $state(defaults(lang));
+	let settings: Settings = $state({ ...defaults });
 	let message = $state("");
 	let svg: SVGSVGElement;
 
 	// Client-side only, so server and first client render match
-	const read = () => (settings = fromQuery(location.search, lang));
+	const read = () => (settings = fromQuery(location.search));
 	onMount(read);
 
-	const url = () => location.pathname + toQuery(settings, lang);
+	const url = () => location.pathname + toQuery(settings);
 
 	// Browsers refuse too many changes of URL in a row, and dragging a colour makes hundreds
 	$effect(() => {
@@ -137,8 +139,8 @@
 			{#each years as year (year)}
 				<path d={path(year, settings)} fill={colour(year, settings)} />
 			{/each}
-			{#if settings.tagline !== "none"}
-				<path d={taglines[settings.tagline]} fill={settings.ink} />
+			{#if settings.wishes}
+				<path d={wishes[lang]} fill={settings.ink} />
 			{/if}
 		</svg>
 	</figure>
@@ -190,11 +192,9 @@
 			{/each}
 		</p>
 
-		<h3>{words.tagline}</h3>
 		<p class="choices">
-			{#each [["fr", "Français"], ["en", "English"], ["none", words.none]] as const as [tagline, label] (tagline)}
-				<Button disabled={settings.tagline === tagline} on:click={() => (settings.tagline = tagline)}>{label}</Button>
-			{/each}
+			<label><input type="checkbox" bind:checked={settings.wishes} /> {words.wishes}</label>
+			<a href={words.path + toQuery(settings)} hreflang={words.other} lang={words.other}>{words.link}</a>
 		</p>
 
 		<p class="choices">
@@ -331,6 +331,14 @@
 		align-items: center;
 		gap: var(--grid);
 		height: calc(2.5 * var(--grid));
+	}
+
+	input[type="checkbox"] {
+		width: var(--grid);
+		height: var(--grid);
+		margin: 0 0.25rem 0 0;
+		vertical-align: bottom;
+		accent-color: var(--ocean);
 	}
 
 	input[type="range"] {

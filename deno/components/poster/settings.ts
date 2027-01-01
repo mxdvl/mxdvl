@@ -1,7 +1,5 @@
 /** What can be changed on the 2027 poster, and how it is written in the URL */
 
-import type { Lang } from "../lang.js";
-
 export type Settings = {
 	/** background */
 	paper: string;
@@ -11,7 +9,7 @@ export type Settings = {
 	last: string;
 	/** 2027 */
 	now: string;
-	/** tagline */
+	/** wishes */
 	ink: string;
 	/** thickness of 1993 */
 	thin: number;
@@ -19,13 +17,14 @@ export type Settings = {
 	bold: number;
 	/** in between, lines get thicker with each year, or with each row */
 	pace: "years" | "rows";
-	tagline: Lang | "none";
+	/** whether they are shown, in the language of the page */
+	wishes: boolean;
 };
 
 export const colours = ["paper", "first", "last", "now", "ink"] as const;
 export const weights = { min: 0.2, max: 3.2, step: 0.05 } as const;
 
-export const defaults = (lang: Lang): Settings => ({
+export const defaults: Readonly<Settings> = {
 	paper: "#8fc4ae",
 	first: "#1c4c2b",
 	last: "#172e2b",
@@ -34,8 +33,8 @@ export const defaults = (lang: Lang): Settings => ({
 	thin: 0.5,
 	bold: 2.75,
 	pace: "years",
-	tagline: lang,
-});
+	wishes: true,
+};
 
 /** Accepts `#abc`, `abcdef`… and gives back `#aabbcc` */
 export function parseColour(text: string | null): string | undefined {
@@ -53,25 +52,24 @@ const oneOf = <const Options extends readonly string[]>(options: Options, text: 
 	options.find((option): option is Options[number] => option === text);
 
 /** Anything missing or unreadable takes its default value */
-export function fromQuery(query: string, lang: Lang): Settings {
+export function fromQuery(query: string): Settings {
 	const params = new URLSearchParams(query);
-	const base = defaults(lang);
 	return {
-		paper: parseColour(params.get("paper")) ?? base.paper,
-		first: parseColour(params.get("first")) ?? base.first,
-		last: parseColour(params.get("last")) ?? base.last,
-		now: parseColour(params.get("now")) ?? base.now,
-		ink: parseColour(params.get("ink")) ?? base.ink,
-		thin: parseWeight(params.get("thin")) ?? base.thin,
-		bold: parseWeight(params.get("bold")) ?? base.bold,
-		pace: oneOf(["years", "rows"], params.get("pace")) ?? base.pace,
-		tagline: oneOf(["en", "fr", "none"], params.get("tagline")) ?? base.tagline,
+		paper: parseColour(params.get("paper")) ?? defaults.paper,
+		first: parseColour(params.get("first")) ?? defaults.first,
+		last: parseColour(params.get("last")) ?? defaults.last,
+		now: parseColour(params.get("now")) ?? defaults.now,
+		ink: parseColour(params.get("ink")) ?? defaults.ink,
+		thin: parseWeight(params.get("thin")) ?? defaults.thin,
+		bold: parseWeight(params.get("bold")) ?? defaults.bold,
+		pace: oneOf(["years", "rows"], params.get("pace")) ?? defaults.pace,
+		wishes: params.get("wishes") !== "false",
 	};
 }
 
 /** Only what differs from the defaults, so the untouched poster has a clean URL */
-export function toQuery(settings: Settings, lang: Lang): string {
-	const base: Record<string, unknown> = defaults(lang);
+export function toQuery(settings: Settings): string {
+	const base: Record<string, unknown> = defaults;
 	const changed = Object.entries(settings)
 		.filter(([key, value]) => value !== base[key])
 		.map(([key, value]) => [key, String(value).replace("#", "")]);
