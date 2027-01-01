@@ -14,13 +14,14 @@
 		"jsxImportSource": "npm:preact"
 	},
 	"fmt": {
-		"include": ["deno", "lib", "deno.json", ".zed"],
+		"include": ["deno", "lib", "typeface", "deno.json", ".zed"],
+		"exclude": ["typeface/specimen.svg"],
 		"lineWidth": 120,
 		"indentWidth": 4,
 		"useTabs": true
 	},
 	"lint": {
-		"include": ["deno", "lib", "deno.json"]
+		"include": ["deno", "lib", "typeface", "deno.json"]
 	},
 	"imports": {
 		"@b-fuze/deno-dom": "jsr:@b-fuze/deno-dom@^0.1.56",
@@ -36,6 +37,8 @@
 		"lz-string": "npm:lz-string@1.5.0",
 		"preact": "npm:preact@11.3.0",
 		"svelte": "npm:svelte@^5.55",
+		"svg2ttf": "npm:svg2ttf@6.1.0",
+		"wawoff2": "npm:wawoff2@2.0.1",
 		"zod": "npm:zod@^4.3.6"
 	},
 	"deploy": {
