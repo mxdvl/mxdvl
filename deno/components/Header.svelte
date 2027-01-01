@@ -68,12 +68,11 @@
 		--size: var(--grid-x);
 		display: flex;
 		flex-wrap: nowrap;
-		justify-content: space-between;
 		height: 100%;
 		margin: 0;
 		padding: 0;
 		padding-top: calc(var(--grid-y) / 2);
-		gap: 0;
+		gap: var(--grid);
 
 		font-weight: 480;
 	}
@@ -106,6 +105,10 @@
 		font-weight: 540;
 		position: relative;
 		--frame: var(--skies);
+	}
+
+	.home {
+		margin-right: auto;
 	}
 
 	.page {
