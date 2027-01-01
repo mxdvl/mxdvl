@@ -208,7 +208,6 @@
 <style>
 	.tool {
 		display: grid;
-		gap: var(--grid-double);
 	}
 
 	/* The poster stays in sight while its colours change */
@@ -216,8 +215,12 @@
 		position: sticky;
 		top: 0;
 		z-index: 1;
-		margin: 0;
-		padding: var(--grid) 0;
+		/*
+			On phones, a single grid step above and below, instead of the padding of the page.
+			The background stops short of the line of the header, and covers the frames that scroll under it.
+		*/
+		margin: calc(1px - var(--grid-double)) -1px 0;
+		padding: calc(var(--grid) - 1px) 0 var(--grid);
 		background: var(--clouds);
 		transition: background-color 1.2s;
 	}
@@ -234,10 +237,12 @@
 	@media screen and (min-width: 48em) {
 		.tool {
 			grid-template-columns: 3fr 2fr;
+			gap: var(--grid-double);
 		}
 
 		figure {
 			align-self: start;
+			margin: 0;
 			padding: 0;
 		}
 
