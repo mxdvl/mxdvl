@@ -65,7 +65,7 @@ export function specimen(glyphs: Glyph[]): string {
 	};
 
 	const menu = (words: string[], { y }: { y: number }) =>
-		words.map((word, column) => write(word, { x: EDGE + column * 8, y })).join("");
+		words.map((word, column) => write(word, { x: EDGE + column * 6, y })).join("");
 
 	return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${WIDTH * STEP} ${HEIGHT * STEP}" width="${
 		WIDTH * STEP
@@ -78,8 +78,8 @@ export function specimen(glyphs: Glyph[]): string {
 	${build("MXDVL", { y: 10.5, gap: 3 })}
 	${write("ABCDEFGHIJKLMNOPQRSTUVWXYZ", { y: 13.5 })}
 	${write("UN BIEN MENU TRAVAIL", { y: 15.5 })}
-	${menu(["WORKS", "NOTES", "TOOLS"], { y: 18.5 })}
-	${menu(["TRAVAUX", "NOTES", "OUTILS"], { y: 20.5 })}
+	${menu(["NOTES", "TOOLS"], { y: 18.5 })}
+	${menu(["NOTES", "OUTILS"], { y: 20.5 })}
 </svg>
 `;
 }
