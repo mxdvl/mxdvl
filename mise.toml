@@ -42,6 +42,10 @@ sources = ["typeface/*.ts"]
 outputs = ["deno/assets/MenuXDVL.woff2", "typeface/specimen.svg"]
 run = "deno run --allow-write=deno/assets,typeface typeface/build.ts"
 
+[tasks.parkrun]
+description = "Preview the parkrun tokens, reloading on changes"
+run = "deno run -NR --watch --unstable-raw-imports parkrun/server.tsx"
+
 [tasks.clean]
 description = "Remove build output, forcing a full rebuild"
 run = "rm -rf build"
@@ -60,7 +64,7 @@ run = "deno fmt"
 run = "deno lint"
 
 [tasks.check]
-run = "deno check deno/**.ts typeface/*.ts"
+run = "deno check deno/**.ts parkrun/*.ts* typeface/*.ts"
 
 [tasks.test]
 run = "deno test deno/*.js lib/*.test.js"

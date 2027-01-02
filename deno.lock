@@ -39,7 +39,8 @@
     "npm:esbuild@0.24": "0.24.2",
     "npm:headless-qr@1.0.3": "1.0.3",
     "npm:lz-string@1.5.0": "1.5.0",
-    "npm:preact@11.3.0": "11.3.0",
+    "npm:preact-render-to-string@6.8.4": "6.8.4_preact@11.3.0",
+    "npm:preact@11.3.0": "11.3.0_preact-render-to-string@6.8.4",
     "npm:prettier@3": "3.8.3",
     "npm:svelte@5": "5.55.5",
     "npm:svelte@^5.55.0": "5.55.5",
@@ -526,8 +527,20 @@
     "microbuffer@1.0.0": {
       "integrity": "sha512-O/SUXauVN4x6RaEJFqSPcXNtLFL+QzJHKZlyDVYFwcDDRVca3Fa/37QXXC+4zAGGa4YhHrHxKXuuHvLDIQECtA=="
     },
-    "preact@11.3.0": {
-      "integrity": "sha512-wVrk8JgYg6prRFvdGssPI+ZDFNKc5sAlihtovQ/9ZiLYgqctQMGCzlXuPUeYuAO7WwjTPLhvsrD+xMrHZqdKfg=="
+    "preact-render-to-string@6.8.4_preact@11.3.0": {
+      "integrity": "sha512-OsrJuD6MuGhgmrwdqjPU4iJaCLcgLLz9XUBVZmrjzqTgdLZ1dzlCOue+i2L4Tv9gSSw9rhTff5Zgu5lTfP4iZA==",
+      "dependencies": [
+        "preact"
+      ]
+    },
+    "preact@11.3.0_preact-render-to-string@6.8.4": {
+      "integrity": "sha512-wVrk8JgYg6prRFvdGssPI+ZDFNKc5sAlihtovQ/9ZiLYgqctQMGCzlXuPUeYuAO7WwjTPLhvsrD+xMrHZqdKfg==",
+      "dependencies": [
+        "preact-render-to-string"
+      ],
+      "optionalPeers": [
+        "preact-render-to-string"
+      ]
     },
     "prettier@3.8.3": {
       "integrity": "sha512-7igPTM53cGHMW8xWuVTydi2KO233VFiTNyF5hLJqpilHfmn8C8gPf+PS7dUT64YcXFbiMGZxS9pCSxL/Dxm/Jw==",
@@ -596,6 +609,7 @@
       "npm:@resvg/resvg-js@2.6.2",
       "npm:headless-qr@1.0.3",
       "npm:lz-string@1.5.0",
+      "npm:preact-render-to-string@6.8.4",
       "npm:preact@*",
       "npm:preact@11.3.0",
       "npm:svelte@^5.55.0",
