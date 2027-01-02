@@ -76,7 +76,7 @@
 			</tr>
 			{/each}
 			<tr>
-				<td>Half</td>
+				<td>{lang === "fr" ? "Semi" : "Half"}</td>
 				<td colspan="2">
 					<Button on:click={() => perKilometre = faster(perKilometre * HALF) / HALF}>−</Button>
 					{format(HALF * perKilometre)}
