@@ -2,7 +2,15 @@
 	import Alternates from "../components/Alternates.svelte";
 	import Layout from "../components/Layout.svelte";
 
-	const tools = /** @type {const} */ (["cadence", "facteurs", "calendrier", "diaporama"]);
+	const tools = /** @type {const} */ ([
+		"cadence",
+		"facteurs",
+		"fréquence",
+		"calendrier",
+		"diaporama",
+		"clou",
+		"square",
+	]);
 </script>
 
 <Alternates en="/tools" fr="/outils" />

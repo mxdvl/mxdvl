@@ -14,12 +14,12 @@
 	<h3>{date}</h3>
 
 	<p>
-		Chez Florian Busch Architects, j’ai développé la base de donnée de la compagnie, utilisée pour tant à l’interne
+		Chez Florian Busch Architects, j’ai développé la base de données de la compagnie, utilisée tant à l’interne
 		que pour le site web public.
 	</p>
 
 	<p>Le site web se trouve à <a href="https://www.florianbusch.com/">www.florianbusch.com</a></p>
 
-	<Image ratio={6 / 9} src={responsive} alt="mobile screenshot of Manshen's portfolio" />
+	<Image ratio={6 / 9} src={responsive} alt="capture d’écran du site web de Florian Busch Architects" />
 </section>
 </Layout>

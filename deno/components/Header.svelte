@@ -10,21 +10,14 @@
 	/** @type {URL} */
 	export let url;
 
-	const pages = /** @type {const} @satisfies {ReadonlyArray<Record<Lang, string> & {width: number}>}*/ ([
+	const pages = /** @type {const} @satisfies {ReadonlyArray<Record<Lang, string>>}*/ ([
 		{
-			en: "works",
-			fr: "travaux",
-			width: 3,
-		},
-		{
-			en: "profile",
-			fr: "profil",
-			width: 3,
+			en: "notes",
+			fr: "notes",
 		},
 		{
 			en: "tools",
 			fr: "outils",
-			width: 2,
 		},
 	]);
 
@@ -46,7 +39,7 @@
 			</li>
 
 			{#each pages as page}
-				<li class="page" class:active={[page.fr, page.en].includes(path)} style="--width: {page.width}">
+				<li class="page" class:active={[page.fr, page.en].includes(path)}>
 					<a href={`/${page[lang]}`}>{capitalise(page[lang])}</a>
 				</li>
 			{/each}
@@ -75,19 +68,17 @@
 		--size: var(--grid-x);
 		display: flex;
 		flex-wrap: nowrap;
-		justify-content: space-between;
 		height: 100%;
 		margin: 0;
 		padding: 0;
 		padding-top: calc(var(--grid-y) / 2);
-		gap: 0;
+		gap: var(--grid);
 
 		font-weight: 480;
 	}
 
 	li {
 		display: block;
-		flex: 0 1 calc(var(--size) * var(--width));
 		text-transform: uppercase;
 		text-align: center;
 		font-weight: 420;
@@ -116,8 +107,20 @@
 		--frame: var(--skies);
 	}
 
+	.home {
+		margin-right: auto;
+	}
+
+	.page {
+		flex: 0 1 calc(var(--size) * 2.5);
+	}
+
 	.page a {
-		transform: translateY(1px);
+		/* strokes are 2px thick, like the logo, with their axis on the grid */
+		font-family: "MenuXDVL", "IBM Plex Sans Variable", system-ui, sans-serif;
+		font-size: 18px;
+		letter-spacing: 0.04em;
+		text-indent: 0.04em;
 	}
 
 	.page a:hover {
@@ -135,6 +138,5 @@
 		border: 2px solid;
 		border-color: var(--frame, transparent);
 		pointer-events: none;
-		transform: translateY(-1px);
 	}
 </style>

@@ -22,7 +22,7 @@
 	<h3>{date}</h3>
 
 	<p>
-		Nicolas Ménard is a brilliant animation director and designer in London, and I've helped launch <a
+		Nicolas Ménard is a brilliant animation director and designer in London, and I’ve helped launch <a
 			href="https://www.nicolasmenard.com/">his new portfolio</a
 		>.
 	</p>

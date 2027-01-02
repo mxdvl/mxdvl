@@ -17,7 +17,7 @@
 <p>
 	I’m a designer &amp; developer by trade, and I fancy the title of “digital toolmaker”. I am deeply fascinated by
 	simplifying the complexities of our world through excellent tools and visualisations that enhance the way we think
-	and interact. Having discovered so much from the generous people that shared their craft before my, <a
+	and interact. Having discovered so much from the generous people that shared their craft before me, <a
 		href="https://github.com/mxdvl">most of what I build is open-source</a
 	> for anyone to peruse.
 </p>
@@ -36,16 +36,16 @@
 			<h2>The Guardian</h2>
 			<h3>2020-2024</h3>
 			<p>
-				I work on <a href="https://www.theguardian.com/">TheGuardian.com</a> web platform, as a Senior Software Engineer.
+				I work on the <a href="https://www.theguardian.com/">TheGuardian.com</a> web platform, as a Senior Software Engineer.
 				Starting out on the Commercial Development team, I played a key role in modernising the codebase. 2022 will
 				see me joining the Dotcom team which oversees the web platform in its entirety.
 			</p>
 			<p>
-				My main focus has been: modernisation JavaScript code, moving from Flow to TypeScript; optimisation of
-				vector images <abbr title="Scalable Vector Graphics">(SVG)</abbr>; various visualisations;
+				My main focus has been: modernising JavaScript code, moving from Flow to TypeScript; optimisation of
+				vector images <abbr title="Scalable Vector Graphics">(SVG)</abbr>; various visualisations.
 			</p>
 			<p>
-				In the summer of 2021, I’ve done
+				In the summer of 2021, I did
 				<a href="https://www.theguardian.com/info/2021/jun/25/a-day-in-the-life">
 					a short interview for the Guardian’s “day in the life of an engineer”</a
 				>
@@ -61,9 +61,9 @@
 				bringing a single source of truth to 2D and 3D visualisation.
 			</p>
 			<p>
-				Designed and built entire websites with news, portfolio and forms. Improved Google page speed insight by
+				Designed and built entire websites with news, portfolio and forms. Improved Google PageSpeed Insights by
 				40-60 points on average on consultancy projects, meaning all web pages load fast. This was achieved by
-				specifying better cache rules, optimizing database requests and leveraging distributed CDNs. World
+				specifying better cache rules, optimising database requests and leveraging distributed CDNs. World
 				location mapping and styling with Leaflet. Integrated online payment with Stripe. Developed JSON APIs in
 				PHP to expose data to collaborators. Conducted surveys in multiple languages and combined the data into
 				live online spreadsheets.
@@ -74,7 +74,7 @@
 			<h2>Allies and Morrison LLP</h2>
 			<h3>2018-2020</h3>
 			<p>
-				Assuming a role of building information modelling lead (BIM), I developed internal workflows and tools,
+				Assuming the role of building information modelling (BIM) lead, I developed internal workflows and tools,
 				oversaw data exchange with consultants and advised on technical improvements to the <a
 					href="https://www.alliesandmorrison.com">company website</a
 				>.
@@ -91,20 +91,20 @@
 			<h2>Florian Busch Architects</h2>
 			<h3>2016-2018</h3>
 			<p>
-				Assuming a role of technical lead, I helped define and implement data-driven design within the practice,
+				Assuming the role of technical lead, I helped define and implement data-driven design within the practice,
 				an internal wiki and the <a href="https://www.florianbusch.com">public website</a>.
 			</p>
 			<p>
-				Developed GIS analysis tools for development of a ski resort in Hokkaido. Produced pictures of an
-				alternative 2020 Tokyo Olympic stadium, which was published in The Japan Times and ReThink Tokyo. Built
+				Developed GIS analysis tools for the development of a ski resort in Hokkaido. Produced pictures of an
+				alternative 2020 Tokyo Olympic stadium, which were published in The Japan Times and ReThink Tokyo. Built
 				complex digital generative and data-driven models. Taught scripting training sessions to fellow
 				colleagues and improved workflow.
 			</p>
 			<p>
-				Oversaw the transition of the office server to a faster, more robust and easy to extend infrastructure.
+				Oversaw the transition of the office server to a faster, more robust and easier to extend infrastructure.
 				The new system further allowed partners to access the office server remotely via VPN, a key feature when
-				presenting projects to oversea clients. Built custom tools that were critical in winning two major
-				projects in Hokkaido. Both relied on making complex spatial analysis expressed as simple and rich
+				presenting projects to overseas clients. Built custom tools that were critical in winning two major
+				projects in Hokkaido. Both relied on expressing complex spatial analysis as simple and rich
 				diagrams.
 			</p>
 		</li>
@@ -113,7 +113,7 @@
 			<h2>Provencher_Roy</h2>
 			<h3>2015-2016</h3>
 			<p>
-				Operated and maintained the laser cutter. Visualisation of points cloud / 3D scans for grade-listed
+				Operated and maintained the laser cutter. Visualisation of point clouds / 3D scans for grade-listed
 				building refurbishments
 			</p>
 		</li>
@@ -121,7 +121,7 @@
 </section>
 
 <p>
-	Prior to full-time employment, I gather a Masters in Architecture from McGill University in 2015 and a Bachelors of
+	Prior to full-time employment, I gained a Master’s in Architecture from McGill University in 2015 and a Bachelor of
 	Arts in Design at UQÀM in 2011.
 </p>
 </Layout>

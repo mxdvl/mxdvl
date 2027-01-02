@@ -1,5 +1,5 @@
 <script context="module">
-	const date = "2016-04";
+	const date = "2012-07";
 
 	const photographs = /** @type {const} */ ([
 		"émergences/crête.jpg",
@@ -25,7 +25,7 @@
 
 	<h3>{date}</h3>
 
-	Four research projects lead by Börkur Bergmann in the north of Québec.
+	Four research projects led by Börkur Bergmann in the north of Québec.
 
 	{#each photographs as src}
 		<Image ratio={2 / 3} {src} alt={`Picture of the exhibition`} />

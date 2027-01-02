@@ -34,7 +34,7 @@
 		tissu sensuel.
 	</p>
 
-	<p>Maquette 1:10 d'un espace pour le dernier repas. Le mandat était de créer une image, en évitant les symboles.</p>
+	<p>Maquette 1:10 d’un espace pour le dernier repas. Le mandat était de créer une image, en évitant les symboles.</p>
 
 	<p>
 		Les projets des autres étudiants sont disponibles
