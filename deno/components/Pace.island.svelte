@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Button from "./Button.svelte";
 	import type { Lang } from "./lang.js";
 
 	type Props = {
@@ -77,17 +78,17 @@
 			<tr>
 				<td>Half</td>
 				<td colspan="2">
-					<button onclick={() => perKilometre = faster(perKilometre * HALF) / HALF}>-</button>
+					<Button on:click={() => perKilometre = faster(perKilometre * HALF) / HALF}>−</Button>
 					{format(HALF * perKilometre)}
-					<button onclick={() => perKilometre = slower(perKilometre * HALF) / HALF}>+</button>
+					<Button on:click={() => perKilometre = slower(perKilometre * HALF) / HALF}>+</Button>
 				</td>
 			</tr>
 			<tr>
 				<td>Marathon</td>
 				<td colspan="2">
-					<button onclick={() => perKilometre = faster(perKilometre * MARATHON) / MARATHON}>-</button>
+					<Button on:click={() => perKilometre = faster(perKilometre * MARATHON) / MARATHON}>−</Button>
 					{format(MARATHON * perKilometre)}
-					<button onclick={() => perKilometre = slower(perKilometre * MARATHON) / MARATHON}>+</button>
+					<Button on:click={() => perKilometre = slower(perKilometre * MARATHON) / MARATHON}>+</Button>
 				</td>
 			</tr>
 			{#each [50,80,100] as distance}
