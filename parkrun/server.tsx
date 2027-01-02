@@ -1,5 +1,6 @@
 import { renderToString } from "preact-render-to-string";
-import { Cross, Lines, Pattern, QR, Spiral, Square, Token, TripleCross } from "./tokens.tsx";
+import { patterns } from "./patterns.ts";
+import { Module, QR, Token } from "./tokens.tsx";
 import { delay } from "@std/async";
 import styles from "./styles.css" with { type: "text" };
 
@@ -17,15 +18,42 @@ Deno.serve(({ url }) => {
 	<head>
 		<meta charset="utf-8">
 		<title>Parkrun Laser</title>
+		<style>
+			body { font-family: ui-monospace, monospace; }
+			main { display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: 1rem; }
+			figure { margin: 0; text-align: center; }
+		</style>
 	</head>
 	<body>
-		<main><img src="/parkrun.svg"></main>
+		<p><a href="/parkrun.svg">Laser file</a> · <a href="/tokens">Print sheet</a></p>
+		<main>${
+					renderToString(
+						<>
+							{Object.entries(patterns).map(([name, pattern], index) => (
+								<figure key={name}>
+									<svg
+										viewBox="-1 -1 30 55"
+										fill="none"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										stroke-width="0.2"
+									>
+										{/* multiples of 37 go through all the digits */}
+										<Token position={(index + 1) * 37} x={0} y={0}>
+											<Module {...pattern} />
+										</Token>
+									</svg>
+									<figcaption>{name}</figcaption>
+								</figure>
+							))}
+						</>,
+					)
+				}</main>
 		<script>
-			const img = document.querySelector('img');
 			const sse = new EventSource("/sse");
-			sse.addEventListener('update', ({ data }) => {
-				img.src = '/parkrun.svg?' + data
-			})
+			sse.addEventListener("update", ({ data }) => {
+				if (data !== "${now}") location.reload();
+			});
 		</script>
 	</body>
 </html>`,
@@ -46,22 +74,22 @@ Deno.serve(({ url }) => {
 						stroke-width="0.2"
 					>
 						<Token position={176} x={0} y={0}>
-							<Square />
+							<Module {...patterns.twelve} />
 						</Token>
 						<Token position={324} x={30} y={0}>
-							<Pattern />
+							<Module {...patterns.eight} />
 						</Token>
 						<Token position={338} x={60} y={0}>
-							<Spiral />
+							<Module {...patterns.spiral} />
 						</Token>
 						<Token position={1} x={0} y={60}>
-							<Cross />
+							<Module {...patterns.cross} />
 						</Token>
 						<Token position={9} x={30} y={60}>
-							<TripleCross />
+							<Module {...patterns.tripleCross} />
 						</Token>
 						<Token position={123} x={60} y={60}>
-							<Lines />
+							<Module {...patterns.lines} />
 						</Token>
 					</svg>,
 				),

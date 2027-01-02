@@ -15,7 +15,7 @@
 	},
 	"fmt": {
 		"include": ["deno", "lib", "parkrun", "typeface", "deno.json", ".zed"],
-		"exclude": ["parkrun/qr/*", "typeface/specimen.svg"],
+		"exclude": ["typeface/specimen.svg"],
 		"lineWidth": 120,
 		"indentWidth": 4,
 		"useTabs": true
