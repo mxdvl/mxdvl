@@ -14,8 +14,8 @@
 		"jsxImportSource": "npm:preact"
 	},
 	"fmt": {
-		"include": ["deno", "lib", "typeface", "deno.json", ".zed"],
-		"exclude": ["typeface/specimen.svg"],
+		"include": ["deno", "lib", "typeface", "deno.json", ".zed", "parkrun"],
+		"exclude": ["typeface/specimen.svg", "parkrun/qr/*"],
 		"lineWidth": 120,
 		"indentWidth": 4,
 		"useTabs": true

@@ -40,6 +40,7 @@
     "npm:headless-qr@1.0.3": "1.0.3",
     "npm:lz-string@1.5.0": "1.5.0",
     "npm:preact@11.3.0": "11.3.0",
+    "npm:preact-render-to-string@*": "6.5.11_preact@11.3.0",
     "npm:prettier@3": "3.8.3",
     "npm:svelte@5": "5.55.5",
     "npm:svelte@^5.55.0": "5.55.5",
@@ -525,6 +526,12 @@
     },
     "microbuffer@1.0.0": {
       "integrity": "sha512-O/SUXauVN4x6RaEJFqSPcXNtLFL+QzJHKZlyDVYFwcDDRVca3Fa/37QXXC+4zAGGa4YhHrHxKXuuHvLDIQECtA=="
+    },
+    "preact-render-to-string@6.5.11_preact@11.3.0": {
+      "integrity": "sha512-ubnauqoGczeGISiOh6RjX0/cdaF8v/oDXIjO85XALCQjwQP+SB4RDXXtvZ6yTYSjG+PC1QRP2AhPgCEsM2EvUw==",
+      "dependencies": [
+        "preact"
+      ]
     },
     "preact@11.3.0": {
       "integrity": "sha512-wVrk8JgYg6prRFvdGssPI+ZDFNKc5sAlihtovQ/9ZiLYgqctQMGCzlXuPUeYuAO7WwjTPLhvsrD+xMrHZqdKfg=="
