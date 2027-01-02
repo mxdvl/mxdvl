@@ -55,6 +55,8 @@
 	</li>
 </ul>
 
+<p>Il y a aussi des <a href="/travaux">travaux plus anciens</a>.</p>
+
 <p>
 	Comme je travaille principalement en anglais, il y a <a href="/hi">plus d’infos de ce côté-là</a>.
 </p>

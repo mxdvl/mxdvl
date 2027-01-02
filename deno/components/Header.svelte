@@ -10,21 +10,14 @@
 	/** @type {URL} */
 	export let url;
 
-	const pages = /** @type {const} @satisfies {ReadonlyArray<Record<Lang, string> & {width: number}>}*/ ([
-		{
-			en: "works",
-			fr: "travaux",
-			width: 3,
-		},
+	const pages = /** @type {const} @satisfies {ReadonlyArray<Record<Lang, string>>}*/ ([
 		{
 			en: "notes",
 			fr: "notes",
-			width: 2.5,
 		},
 		{
 			en: "tools",
 			fr: "outils",
-			width: 2.5,
 		},
 	]);
 
@@ -46,14 +39,8 @@
 			</li>
 
 			{#each pages as page}
-				<li class="page" class:active={[page.fr, page.en].includes(path)} style="--width: {page.width}">
-					<a href={`/${page[lang]}`} aria-label={capitalise(page[lang])}>
-						{#if page[lang] === "travaux"}
-							Tr<span class="vowels">a</span>v<span class="vowels">au</span>x
-						{:else}
-							{capitalise(page[lang])}
-						{/if}
-					</a>
+				<li class="page" class:active={[page.fr, page.en].includes(path)}>
+					<a href={`/${page[lang]}`}>{capitalise(page[lang])}</a>
 				</li>
 			{/each}
 		</ul>
@@ -81,19 +68,17 @@
 		--size: var(--grid-x);
 		display: flex;
 		flex-wrap: nowrap;
-		justify-content: space-between;
 		height: 100%;
 		margin: 0;
 		padding: 0;
 		padding-top: calc(var(--grid-y) / 2);
-		gap: 0;
+		gap: var(--grid);
 
 		font-weight: 480;
 	}
 
 	li {
 		display: block;
-		flex: 0 1 calc(var(--size) * var(--width));
 		text-transform: uppercase;
 		text-align: center;
 		font-weight: 420;
@@ -122,26 +107,20 @@
 		--frame: var(--skies);
 	}
 
+	.home {
+		margin-right: auto;
+	}
+
+	.page {
+		flex: 0 1 calc(var(--size) * 2.5);
+	}
+
 	.page a {
 		/* strokes are 2px thick, like the logo, with their axis on the grid */
 		font-family: "MenuXDVL", "IBM Plex Sans Variable", system-ui, sans-serif;
 		font-size: 18px;
 		letter-spacing: 0.04em;
 		text-indent: 0.04em;
-	}
-
-	/* where there is no room, a short stroke replaces the vowels: TR-V-X, as wide as WORKS */
-	@media (max-width: 480px) {
-		.vowels {
-			display: inline-block;
-			overflow: hidden;
-			width: 3px;
-			height: 2px;
-			margin: 0 3px;
-			vertical-align: 8px;
-			font-size: 0;
-			background: currentColor;
-		}
 	}
 
 	.page a:hover {

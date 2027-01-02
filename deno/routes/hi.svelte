@@ -74,4 +74,6 @@
 		<a href="https://www.mxdvl.com/aoc/2023">Advent of Code 2023</a>
 	</li>
 </ul>
+
+<p>There are also some <a href="/works">older works</a>.</p>
 </Layout>
