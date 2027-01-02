@@ -181,7 +181,6 @@ export function Token({
 			<QR input={input} x={4} y={28}>
 				{children}
 			</QR>
-			{/* <text y={55} fontSize={6}>{input}</text> */}
 		</g>
 	);
 }
@@ -263,8 +262,6 @@ function Letter({ char, x, y }: { char: string; x: number; y: number }) {
 						"s 2,1 2,2",
 						"c 0,4 -4,1 -4,6",
 						"h4",
-						// "a2,2 0 0 0 -2,2",
-						// "v2",
 					].join(" ")}
 				/>
 			);
@@ -276,8 +273,6 @@ function Letter({ char, x, y }: { char: string; x: number; y: number }) {
 						"c 0,-1 .5,-2 2,-2",
 						"s 2,1 2,2",
 						"c 0,0 0,2 -2,2",
-						// "h-1",
-						// "m1,0",
 						"c 2,0 2,1 2,2",
 						"c 0,1 -.5,2 -2,2",
 						"s -2,-1 -2,-2",
@@ -381,7 +376,6 @@ function Logo({ x, y, size }: { x: number; y: number; size: number }) {
 		<g transform={`translate(${x} ${y})`}>
 			<path
 				d={[
-					// readable
 					`M0,${-0.1 * size}`,
 					`v${0.4 * size}`,
 					`m0,-${0.1 * size}`,
@@ -398,17 +392,11 @@ function Logo({ x, y, size }: { x: number; y: number; size: number }) {
 	);
 }
 
-function corner(dx: number, dy: number, direction: "cw" | "ccw" = "cw") {
+/** A clockwise quarter turn, as a relative curve */
+function corner(dx: number, dy: number) {
 	const y = 3 / 4;
 	const x = 2 / 3;
-	switch (direction) {
-		case "cw": {
-			return Math.sign(dx) === Math.sign(dy)
-				? `c ${dx * x},0 ${dx},${dy * (1 - y)} ${dx},${dy}`
-				: `c 0,${dy * y} ${dx * (1 - x)},${dy} ${dx},${dy}`;
-		}
-		case "ccw": {
-			return `l${dx},${dy}`;
-		}
-	}
+	return Math.sign(dx) === Math.sign(dy)
+		? `c ${dx * x},0 ${dx},${dy * (1 - y)} ${dx},${dy}`
+		: `c 0,${dy * y} ${dx * (1 - x)},${dy} ${dx},${dy}`;
 }

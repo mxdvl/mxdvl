@@ -64,7 +64,7 @@ run = "deno fmt"
 run = "deno lint"
 
 [tasks.check]
-run = "deno check deno/**.ts typeface/*.ts"
+run = "deno check deno/**.ts parkrun/*.ts* typeface/*.ts"
 
 [tasks.test]
 run = "deno test deno/*.js lib/*.test.js"

@@ -28,7 +28,7 @@ Deno.serve(({ url }) => {
 			})
 		</script>
 	</body>
-<html>`,
+</html>`,
 				{ headers: { "Content-Type": "text/html" } },
 			);
 		case "/parkrun.svg":
@@ -45,14 +45,6 @@ Deno.serve(({ url }) => {
 						stroke-linejoin="round"
 						stroke-width="0.2"
 					>
-						<defs>
-							<style>
-								{`
-								text { font-family: system-ui; fill: green; }
-							`}
-							</style>
-						</defs>
-
 						<Token position={176} x={0} y={0}>
 							<Square />
 						</Token>
@@ -71,22 +63,10 @@ Deno.serve(({ url }) => {
 						<Token position={123} x={60} y={60}>
 							<Lines />
 						</Token>
-						{[12, 34, 567, 890, 312, 555]
-							.filter(() => false)
-							.map((position, index) => (
-								<Token
-									key={position + index}
-									position={position}
-									x={(index * 30) % 300}
-									y={300}
-								>
-									<Square />
-								</Token>
-							))}
 					</svg>,
 				),
 				{
-					headers: { "Content-Type": " image/svg+xml" },
+					headers: { "Content-Type": "image/svg+xml" },
 				},
 			);
 		case "/tokens": {
@@ -133,7 +113,7 @@ Deno.serve(({ url }) => {
 					)
 				}</main>
 	</body>
-<html>`,
+</html>`,
 				{
 					headers: { "Content-Type": "text/html" },
 				},
