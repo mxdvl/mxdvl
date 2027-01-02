@@ -1,5 +1,7 @@
 /** What can be changed on the 2027 poster, and how it is written in the URL */
 
+import type { Lang } from "../lang.js";
+
 export type Settings = {
 	/** background */
 	paper: string;
@@ -33,8 +35,14 @@ export const defaults: Readonly<Settings> = {
 	thin: 0.5,
 	bold: 2.75,
 	pace: "years",
-	wishes: true,
+	wishes: false,
 };
+
+/** `?with=wishes` in English, `?avec=vœux` in French */
+const greeting = {
+	en: ["with", "wishes"],
+	fr: ["avec", "vœux"],
+} as const satisfies Record<Lang, readonly [string, string]>;
 
 /** Accepts `#abc`, `abcdef`… and gives back `#aabbcc` */
 export function parseColour(text: string | null): string | undefined {
@@ -63,15 +71,16 @@ export function fromQuery(query: string): Settings {
 		thin: parseWeight(params.get("thin")) ?? defaults.thin,
 		bold: parseWeight(params.get("bold")) ?? defaults.bold,
 		pace: oneOf(["years", "rows"], params.get("pace")) ?? defaults.pace,
-		wishes: params.get("wishes") !== "false",
+		wishes: Object.values(greeting).some(([key, value]) => params.get(key) === value),
 	};
 }
 
 /** Only what differs from the defaults, so the untouched poster has a clean URL */
-export function toQuery(settings: Settings): string {
+export function toQuery({ wishes, ...settings }: Settings, lang: Lang): string {
 	const base: Record<string, unknown> = defaults;
 	const changed = Object.entries(settings)
 		.filter(([key, value]) => value !== base[key])
 		.map(([key, value]) => [key, String(value).replace("#", "")]);
-	return changed.length > 0 ? `?${new URLSearchParams(changed)}` : "";
+	const params = wishes ? [...changed, [...greeting[lang]]] : changed;
+	return params.length > 0 ? `?${new URLSearchParams(params)}` : "";
 }

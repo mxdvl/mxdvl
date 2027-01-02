@@ -19,7 +19,7 @@
 			years: "with each year",
 			rows: "with each row",
 			wishes: "Wishes",
-			other: "fr",
+			other: "fr" as const,
 			path: "/outils/affiche",
 			link: "En français",
 			presets: "Presets",
@@ -38,7 +38,7 @@
 			years: "à chaque année",
 			rows: "à chaque ligne",
 			wishes: "Vœux",
-			other: "en",
+			other: "en" as const,
 			path: "/tools/poster",
 			link: "In English",
 			presets: "Préréglages",
@@ -67,7 +67,7 @@
 	const read = () => (settings = fromQuery(location.search));
 	onMount(read);
 
-	const url = () => location.pathname + toQuery(settings);
+	const url = () => location.pathname + toQuery(settings, lang);
 
 	// Browsers refuse too many changes of URL in a row, and dragging a colour makes hundreds
 	$effect(() => {
@@ -194,7 +194,7 @@
 
 		<p class="choices">
 			<label><input type="checkbox" bind:checked={settings.wishes} /> {words.wishes}</label>
-			<a href={words.path + toQuery(settings)} hreflang={words.other} lang={words.other}>{words.link}</a>
+			<a href={words.path + toQuery(settings, words.other)} hreflang={words.other} lang={words.other}>{words.link}</a>
 		</p>
 
 		<p class="choices">
