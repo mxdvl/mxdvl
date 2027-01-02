@@ -9,10 +9,14 @@
 
 	const one_mile_in_kilometres = 1.609344;
 
+	/** Dividing a time by a distance and back can lose a tiny fraction of a second */
+	const tolerance = 1e-6;
+
 	function format(pace: number) {
-		const hours = Math.floor(pace / 3600);
-		const minutes = Math.floor((pace / 60) % 60);
-		const seconds = Math.floor(pace % 60);
+		const total = Math.floor(pace + tolerance);
+		const hours = Math.floor(total / 3600);
+		const minutes = Math.floor((total / 60) % 60);
+		const seconds = total % 60;
 
 		return (hours === 0 ? [minutes, seconds] : [hours, minutes, seconds])
 			.flatMap(value => value >= 0 ? [String(value).padStart(2, "0")] : [])
@@ -30,9 +34,10 @@
 	const MARATHON = 42.195;
 	const HALF = MARATHON / 2;
 
-	function round(value: number, nearest: number) {
-		return Math.round(value / nearest) * nearest;
-	}
+	/** The closest finish times on either side, in multiples of 20 seconds */
+	const increment = 20;
+	const faster = (time: number) => (Math.ceil(time / increment - tolerance) - 1) * increment;
+	const slower = (time: number) => (Math.floor(time / increment + tolerance) + 1) * increment;
 </script>
 
 
@@ -72,17 +77,17 @@
 			<tr>
 				<td>Half</td>
 				<td colspan="2">
-					<button onclick={() => perKilometre = round(perKilometre * HALF - 20, 20) / HALF}>-</button>
+					<button onclick={() => perKilometre = faster(perKilometre * HALF) / HALF}>-</button>
 					{format(HALF * perKilometre)}
-					<button onclick={() => perKilometre = round(perKilometre * HALF + 20, 20) / HALF}>+</button>
+					<button onclick={() => perKilometre = slower(perKilometre * HALF) / HALF}>+</button>
 				</td>
 			</tr>
 			<tr>
 				<td>Marathon</td>
 				<td colspan="2">
-					<button onclick={() => perKilometre = round(perKilometre * MARATHON - 20, 20) / MARATHON}>-</button>
+					<button onclick={() => perKilometre = faster(perKilometre * MARATHON) / MARATHON}>-</button>
 					{format(MARATHON * perKilometre)}
-					<button onclick={() => perKilometre = round(perKilometre * MARATHON + 20, 20) / MARATHON}>+</button>
+					<button onclick={() => perKilometre = slower(perKilometre * MARATHON) / MARATHON}>+</button>
 				</td>
 			</tr>
 			{#each [50,80,100] as distance}
