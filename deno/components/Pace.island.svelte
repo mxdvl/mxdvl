@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Button from "./Button.svelte";
 	import type { Lang } from "./lang.js";
 
 	type Props = {
@@ -9,10 +10,14 @@
 
 	const one_mile_in_kilometres = 1.609344;
 
+	/** Dividing a time by a distance and back can lose a tiny fraction of a second */
+	const tolerance = 1e-6;
+
 	function format(pace: number) {
-		const hours = Math.floor(pace / 3600);
-		const minutes = Math.floor((pace / 60) % 60);
-		const seconds = Math.floor(pace % 60);
+		const total = Math.floor(pace + tolerance);
+		const hours = Math.floor(total / 3600);
+		const minutes = Math.floor((total / 60) % 60);
+		const seconds = total % 60;
 
 		return (hours === 0 ? [minutes, seconds] : [hours, minutes, seconds])
 			.flatMap(value => value >= 0 ? [String(value).padStart(2, "0")] : [])
@@ -26,6 +31,14 @@
 
 	let perKilometre = $state(initial);
 	let perMile = $derived(perKilometre * one_mile_in_kilometres);
+
+	const MARATHON = 42.195;
+	const HALF = MARATHON / 2;
+
+	/** The closest finish times on either side, in multiples of 20 seconds */
+	const increment = 20;
+	const faster = (time: number) => (Math.ceil(time / increment - tolerance) - 1) * increment;
+	const slower = (time: number) => (Math.floor(time / increment + tolerance) + 1) * increment;
 </script>
 
 
@@ -63,12 +76,20 @@
 			</tr>
 			{/each}
 			<tr>
-				<td>Half</td>
-				<td colspan="2">{format(21.0975 * perKilometre)}</td>
+				<td>{lang === "fr" ? "Semi" : "Half"}</td>
+				<td colspan="2">
+					<Button on:click={() => perKilometre = faster(perKilometre * HALF) / HALF}>−</Button>
+					{format(HALF * perKilometre)}
+					<Button on:click={() => perKilometre = slower(perKilometre * HALF) / HALF}>+</Button>
+				</td>
 			</tr>
 			<tr>
 				<td>Marathon</td>
-				<td colspan="2">{format(42.195 * perKilometre)}</td>
+				<td colspan="2">
+					<Button on:click={() => perKilometre = faster(perKilometre * MARATHON) / MARATHON}>−</Button>
+					{format(MARATHON * perKilometre)}
+					<Button on:click={() => perKilometre = slower(perKilometre * MARATHON) / MARATHON}>+</Button>
+				</td>
 			</tr>
 			{#each [50,80,100] as distance}
 			<tr>
