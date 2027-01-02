@@ -1,6 +1,6 @@
-import { renderToString } from "npm:preact-render-to-string";
+import { renderToString } from "preact-render-to-string";
 import { Cross, Lines, Pattern, QR, Spiral, Square, Token, TripleCross } from "./tokens.tsx";
-import { delay } from "jsr:@std/async";
+import { delay } from "@std/async";
 import styles from "./styles.css" with { type: "text" };
 
 if (!import.meta.main) throw Error("What are you doing?");

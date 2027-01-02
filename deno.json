@@ -1,25 +1,9 @@
 {
 	"tasks": {
-		"dev": {
-			"command": "NODE_ENV=development deno run --watch -A deno/mononykus.ts --watch",
-			"dependencies": ["svelte:lsp"]
-		},
 		"build": "deno task build:mononykus && deno task build:icons && deno task build:media",
 		"build:icons": "deno run --allow-read --allow-write=build --allow-net --allow-ffi --allow-sys deno/scripts/process_icons.ts",
 		"build:media": "deno run --allow-read=deno/media,build/media --allow-write=build/media deno/media.ts",
-		"build:mononykus": {
-			"command": "NODE_ENV=production deno run -A deno/mononykus.ts",
-			"dependencies": ["clean"]
-		},
-		"clean": "rm -rf build",
-		"svelte:lsp": "deno install --node-modules-dir --no-lock",
-		"serve": {
-			"command": "deno run --allow-read --allow-net deno/server.ts",
-			"dependencies": ["build"]
-		},
-		"parkrun": {
-			"command": "deno -NR --watch --unstable-raw-imports parkrun/server.tsx"
-		}
+		"build:mononykus": "rm -rf build && NODE_ENV=production deno run -A deno/mononykus.ts"
 	},
 	"compilerOptions": {
 		"lib": ["deno.ns", "dom", "dom.asynciterable"],
@@ -30,16 +14,36 @@
 		"jsxImportSource": "npm:preact"
 	},
 	"fmt": {
-		"include": ["deno", "deno.json", ".zed", "parkrun"],
-		"exclude": ["parkrun/qr/*"],
+		"include": ["deno", "lib", "parkrun", "typeface", "deno.json", ".zed"],
+		"exclude": ["parkrun/qr/*", "typeface/specimen.svg"],
 		"lineWidth": 120,
 		"indentWidth": 4,
 		"useTabs": true
 	},
 	"lint": {
-		"include": ["deno", "deno.json"]
+		"include": ["deno", "lib", "parkrun", "typeface", "deno.json"]
 	},
 	"imports": {
-		"svelte": "npm:svelte@5.7.1"
+		"@b-fuze/deno-dom": "jsr:@b-fuze/deno-dom@^0.1.56",
+		"@mxdvl/mononykus": "jsr:@mxdvl/mononykus@0.8.9",
+		"@resvg/resvg-js": "npm:@resvg/resvg-js@2.6.2",
+		"@std/assert": "jsr:@std/assert@^1.0.17",
+		"@std/async": "jsr:@std/async@^1.1.0",
+		"@std/fmt": "jsr:@std/fmt@^1.0.9",
+		"@std/fs": "jsr:@std/fs@^1.0.22",
+		"@std/http": "jsr:@std/http@^1.0.23",
+		"@std/path": "jsr:@std/path@^1.1.4",
+		"headless-qr": "npm:headless-qr@1.0.3",
+		"lz-string": "npm:lz-string@1.5.0",
+		"preact": "npm:preact@11.3.0",
+		"preact-render-to-string": "npm:preact-render-to-string@6.8.4",
+		"svelte": "npm:svelte@^5.55",
+		"svg2ttf": "npm:svg2ttf@6.1.0",
+		"wawoff2": "npm:wawoff2@2.0.1",
+		"zod": "npm:zod@^4.3.6"
+	},
+	"deploy": {
+		"org": "mx-dvl",
+		"app": "mxdvl"
 	}
 }

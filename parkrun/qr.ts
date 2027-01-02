@@ -1,5 +1,5 @@
-import { join } from "jsr:@std/path";
-import { qr } from "npm:headless-qr@1";
+import { join } from "@std/path";
+import { qr } from "headless-qr";
 
 const content = "P012";
 

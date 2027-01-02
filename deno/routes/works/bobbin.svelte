@@ -22,20 +22,20 @@
 	<p>
 		Weaving together technologies of the past and future, <em>Bobbin</em> invites us to explore the delicate
 		intricacies of circular patterns. Mimicking the delicacy found in traditional crafts, <em>Bobbin</em> leverages Svelte
-		to enable us all to become artists. Like modern day lace makers, we are invited to create our own designs and step
+		to enable us all to become artists. Like modern-day lace makers, we are invited to create our own designs and step
 		back and admire the possibilities of the web as a design tool. This tool celebrates the advancements we have made
-		on seeing speedy results, without compromising on elegance or beauty.
+		in seeing speedy results, without compromising on elegance or beauty.
 	</p>
 	<p>
 		All the editing features use the web platform’s native toolset, which made Svelte & SvelteKit an ideal
 		environment for development:
 	</p>
 	<ul>
-		<li>The design is encoded as state search parameter</li>
+		<li>The design is encoded in a search parameter</li>
 		<li>Undo and redo rely on the web history</li>
-		<li>Patterns can be seen without without JavaScript with SSR</li>
+		<li>Patterns can be seen without JavaScript with SSR</li>
 		<li>The resulting SVG can be exported as-is and used as the basis for further work</li>
-		<li>Animations are built with CSS and the Web Animation API</li>
+		<li>Animations are built with CSS and the Web Animations API</li>
 	</ul>
 
 	<p>

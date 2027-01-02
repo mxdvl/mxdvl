@@ -1,5 +1,5 @@
-import { qr } from "npm:headless-qr@1";
-import { JSX } from "npm:preact/jsx-runtime";
+import { qr } from "headless-qr";
+import { JSX } from "preact/jsx-runtime";
 
 export function Square() {
 	return (

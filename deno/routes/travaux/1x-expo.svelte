@@ -15,14 +15,14 @@
 	<h3>{date}</h3>
 
 	<p>
-		Exhibition design at the Université de Montréal showcasing the various models and modes of explorations for five
+		Exhibition design at the Université de Montréal showcasing the various models and modes of exploration for five
 		ongoing projects at Provencher_Roy.
 	</p>
 
 	<Image ratio={4 / 6} src={model} alt="model of the expo" />
 
 	<p>
-		From the urban scale to furnitures through architecture, the comprehensive design approach of the firm was made
+		From the urban scale to furniture through architecture, the comprehensive design approach of the firm was made
 		explicit with various models and tools used across the office.
 	</p>
 

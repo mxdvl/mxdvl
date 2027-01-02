@@ -23,9 +23,9 @@
 	<p>
 		Si vous voulez des impressions, veuillez
 		<a href="mailto:allo+impressions@mxdvl.com">me contacter</a>
-		pour plus de details.
+		pour plus de détails.
 	</p>
 
-	<Image ratio={3 / 6} src={ochanomizu} alt="Ochanimizu" />
+	<Image ratio={3 / 6} src={ochanomizu} alt="Ochanomizu" />
 </section>
 </Layout>

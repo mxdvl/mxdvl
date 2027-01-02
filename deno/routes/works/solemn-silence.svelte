@@ -19,6 +19,6 @@
 
 	<Image ratio={2 / 3} src={entree} alt="view of the model through the door" />
 
-	<p>Read more in french: <a href={fr}>Silence Solennel</a>.</p>
+	<p>Read more in French: <a href={fr}>Silence Solennel</a>.</p>
 </section>
 </Layout>
