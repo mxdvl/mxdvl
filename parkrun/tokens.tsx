@@ -196,8 +196,8 @@ export function QR({
 	y?: number;
 	children: JSX.Element;
 }) {
-	const positions = qr(input, { correction: "H" }).flatMap((row, x) =>
-		row.flatMap((col, y) => (col ? [{ x, y }] : []))
+	const positions = qr(input, { correction: "H" }).flatMap((row, y) =>
+		row.flatMap((dark, x) => (dark ? [{ x, y }] : []))
 	);
 
 	return (
